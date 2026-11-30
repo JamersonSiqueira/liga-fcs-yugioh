@@ -74,14 +74,21 @@ Mais do que um CRUD, este projeto evoluiu para um **sistema analítico competiti
 
 ---
 
-### 📈 Meta Call (Análise de Metagame)
+### 📈 Meta Call (Análise de Metagame & Catálogo de Decks)
 
 Sistema analítico que permite:
 
-- Identificar decks mais utilizados
-- Calcular winrate real
-- Medir consistência competitiva
-- Gerar **tier list automática**
+- Identificar decks mais utilizados com gráfico Donut interativo (suporte a fotos nos arcos ou cores sólidas)
+- Calcular winrate real e score composto por arquétipo
+- Medir consistência competitiva e gerar **tier list automática (S, A, B, C/Rogue)**
+- Reconhecimento automático de mais de 300 arquétipos competitivos via base oficial da YGOPRODeck, com fallback temático no *Mokey Mokey* ☁️
+
+#### 🔄 Sincronização de Novos Decks (Comando NPM)
+Quando a Konami lançar arquétipos novos no Yu-Gi-Oh, você pode atualizar a base local executando no diretório `frontend`:
+```bash
+npm run sync-decks
+```
+Esse comando baixa e atualiza instantaneamente o catálogo oficial de arquétipos de torneio da YGOPRODeck (`src/utils/ygoproArchetypes.json`).
 
 ---
 

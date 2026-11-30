@@ -33,12 +33,16 @@ function formatarData(data) {
 
     if (filtro === "todos") return true
 
+    if (filtro === "top8") {
+      return t.tipo_torneio === "Top 8" || t.nome.toLowerCase().includes("top 8")
+    }
+
     if (filtro === "liga") {
-      return t.modelo_codigo !== "SEM_RANKING"
+      return t.modelo_codigo !== "SEM_RANKING" && t.tipo_torneio !== "Top 8"
     }
 
     if (filtro === "sem_ranking") {
-      return t.modelo_codigo === "SEM_RANKING"
+      return t.modelo_codigo === "SEM_RANKING" && t.tipo_torneio !== "Top 8"
     }
 
     return true
@@ -93,6 +97,18 @@ function formatarData(data) {
           Sem Ranking
         </button>
 
+        <button
+          onClick={() => setFiltro("top8")}
+          className={`px-4 py-2 rounded-lg text-sm transition font-bold flex items-center gap-1.5
+            ${filtro === "top8"
+              ? "bg-amber-500 text-slate-950 shadow"
+              : "bg-slate-800 text-amber-300 hover:bg-slate-700"
+            }`}
+        >
+          <span>👑</span>
+          <span>Top 8</span>
+        </button>
+
       </div>
 
       {/* CONTADOR */}
@@ -105,14 +121,19 @@ function formatarData(data) {
 
         {torneiosFiltrados.map(torneio => {
 
-          const isSemRanking = torneio.modelo_codigo === "SEM_RANKING"
+          const isTop8 = torneio.tipo_torneio === "Top 8" || torneio.nome.toLowerCase().includes("top 8")
+          const isSemRanking = torneio.modelo_codigo === "SEM_RANKING" && !isTop8
 
           return (
 
             <Link
               to={`/torneios/${torneio.id}`}
               key={torneio.id}
-              className="bg-slate-900 border border-slate-800 rounded-xl p-5 hover:border-sky-500 hover:shadow-lg hover:shadow-sky-500/10 transition block"
+              className={`bg-slate-900 border rounded-xl p-5 transition block ${
+                isTop8
+                  ? "border-amber-500/40 hover:border-amber-400 hover:shadow-lg hover:shadow-amber-500/10"
+                  : "border-slate-800 hover:border-sky-500 hover:shadow-lg hover:shadow-sky-500/10"
+              }`}
             >
 
               {/* NOME */}
@@ -122,14 +143,21 @@ function formatarData(data) {
                   {torneio.nome}
                 </div>
 
-                <span className={`text-xs px-2 py-1 rounded-full font-medium
-                  ${isSemRanking
-                    ? "bg-purple-500/20 text-purple-300"
-                    : "bg-sky-500/20 text-sky-300"
-                  }`}
-                >
-                  {isSemRanking ? "Sem Ranking" : "Liga"}
-                </span>
+                {isTop8 ? (
+                  <span className="text-xs px-2.5 py-1 rounded-full font-black bg-amber-500/20 text-amber-300 border border-amber-500/40 flex items-center gap-1 shadow">
+                    <span>👑</span>
+                    <span>Top 8 Final</span>
+                  </span>
+                ) : (
+                  <span className={`text-xs px-2 py-1 rounded-full font-medium
+                    ${isSemRanking
+                      ? "bg-purple-500/20 text-purple-300"
+                      : "bg-sky-500/20 text-sky-300"
+                    }`}
+                  >
+                    {isSemRanking ? "Sem Ranking" : "Liga"}
+                  </span>
+                )}
 
               </div>
 

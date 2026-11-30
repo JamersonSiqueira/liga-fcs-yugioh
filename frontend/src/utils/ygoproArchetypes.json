@@ -1,0 +1,1238 @@
+{
+  "maliss": {
+    "name": "Maliss",
+    "id": 21848500
+  },
+  "snake-eye": {
+    "name": "Snake-Eye",
+    "id": 9674034
+  },
+  "mitsurugi": {
+    "name": "Mitsurugi",
+    "id": 19899073
+  },
+  "dracotail": {
+    "name": "Dracotail",
+    "id": 1498449
+  },
+  "ryzeal": {
+    "name": "Ryzeal",
+    "id": 34909328
+  },
+  "kashtira": {
+    "name": "Kashtira",
+    "id": 68304193
+  },
+  "yummy": {
+    "name": "Yummy",
+    "id": 31425736
+  },
+  "fire king": {
+    "name": "Fire King",
+    "id": 66431519
+  },
+  "tenpai dragon": {
+    "name": "Tenpai Dragon",
+    "id": 18969888
+  },
+  "vanquish soul": {
+    "name": "Vanquish Soul",
+    "id": 29302858
+  },
+  "tearlaments": {
+    "name": "Tearlaments",
+    "id": 74078255
+  },
+  "kewl tune": {
+    "name": "Kewl Tune",
+    "id": 17209452
+  },
+  "despia": {
+    "name": "Despia",
+    "id": 62962630
+  },
+  "spright": {
+    "name": "Spright",
+    "id": 76145933
+  },
+  "elfnote": {
+    "name": "Elfnote",
+    "id": 56651978
+  },
+  "labrynth": {
+    "name": "Labrynth",
+    "id": 2347656
+  },
+  "branded": {
+    "name": "Branded",
+    "id": 73819701
+  },
+  "sky striker": {
+    "name": "Sky Striker",
+    "id": 63166095
+  },
+  "yubel": {
+    "name": "Yubel",
+    "id": 80453041
+  },
+  "light and darkness ritual": {
+    "name": "Light and Darkness Ritual",
+    "id": 98684220
+  },
+  "rescue-ace": {
+    "name": "Rescue-ACE",
+    "id": 37495766
+  },
+  "purrely": {
+    "name": "Purrely",
+    "id": 83827392
+  },
+  "floowandereeze": {
+    "name": "Floowandereeze",
+    "id": 54334420
+  },
+  "voiceless voice": {
+    "name": "Voiceless Voice",
+    "id": 25801745
+  },
+  "unchained": {
+    "name": "Unchained",
+    "id": 41165831
+  },
+  "memento": {
+    "name": "Memento",
+    "id": 23288411
+  },
+  "dragon link": {
+    "name": "Dragon Link",
+    "id": 73539069
+  },
+  "blue-eyes": {
+    "name": "Blue-Eyes",
+    "id": 59822133
+  },
+  "crystron": {
+    "name": "Crystron",
+    "id": 39964797
+  },
+  "mitsurugi yummy": {
+    "name": "Mitsurugi Yummy",
+    "id": 79606837
+  },
+  "orcust": {
+    "name": "Orcust",
+    "id": 48835607
+  },
+  "mermail": {
+    "name": "Mermail",
+    "id": 22446869
+  },
+  "radiant typhoon": {
+    "name": "Radiant Typhoon",
+    "id": 80538047
+  },
+  "salamangreat": {
+    "name": "Salamangreat",
+    "id": 26889158
+  },
+  "mannadium": {
+    "name": "Mannadium",
+    "id": 71277255
+  },
+  "chimera": {
+    "name": "Chimera",
+    "id": 1769875
+  },
+  "lunalight": {
+    "name": "Lunalight",
+    "id": 54701958
+  },
+  "runick": {
+    "name": "Runick",
+    "id": 55990317
+  },
+  "white forest": {
+    "name": "White Forest",
+    "id": 61980241
+  },
+  "centur-ion": {
+    "name": "Centur-Ion",
+    "id": 15005145
+  },
+  "swordsoul": {
+    "name": "Swordsoul",
+    "id": 47710198
+  },
+  "angelechy": {
+    "name": "Angelechy",
+    "id": 42410161
+  },
+  "mathmech": {
+    "name": "Mathmech",
+    "id": 36521307
+  },
+  "doomz": {
+    "name": "DoomZ",
+    "id": 65848113
+  },
+  "artmage": {
+    "name": "Artmage",
+    "id": 74631897
+  },
+  "tri-brigade": {
+    "name": "Tri-Brigade",
+    "id": 99726621
+  },
+  "superheavy samurai": {
+    "name": "Superheavy Samurai",
+    "id": 82112494
+  },
+  "ritual beast": {
+    "name": "Ritual Beast",
+    "id": 23623653
+  },
+  "rikka": {
+    "name": "Rikka",
+    "id": 33779875
+  },
+  "invoked": {
+    "name": "Invoked",
+    "id": 57294268
+  },
+  "thunder dragon": {
+    "name": "Thunder Dragon",
+    "id": 15291624
+  },
+  "drytron": {
+    "name": "Drytron",
+    "id": 1174075
+  },
+  "fiendsmith": {
+    "name": "Fiendsmith",
+    "id": 60764609
+  },
+  "bystial": {
+    "name": "Bystial",
+    "id": 32731036
+  },
+  "odion": {
+    "name": "Odion",
+    "id": 97522863
+  },
+  "melodious": {
+    "name": "Melodious",
+    "id": 83793721
+  },
+  "zoodiac": {
+    "name": "Zoodiac",
+    "id": 48905153
+  },
+  "eldlich": {
+    "name": "Eldlich",
+    "id": 95440946
+  },
+  "blitzclique": {
+    "name": "Blitzclique",
+    "id": 22912101
+  },
+  "spyral": {
+    "name": "SPYRAL",
+    "id": 1322368
+  },
+  "infernoble knight": {
+    "name": "Infernoble Knight",
+    "id": 77656797
+  },
+  "nekroz": {
+    "name": "Nekroz",
+    "id": 26674724
+  },
+  "burning abyss": {
+    "name": "Burning Abyss",
+    "id": 83531441
+  },
+  "prank-kids": {
+    "name": "Prank-Kids",
+    "id": 81997228
+  },
+  "fairy tail": {
+    "name": "Fairy Tail",
+    "id": 86937530
+  },
+  "trickstar": {
+    "name": "Trickstar",
+    "id": 61283655
+  },
+  "altergeist": {
+    "name": "Altergeist",
+    "id": 1508649
+  },
+  "magnet warrior": {
+    "name": "Magnet Warrior",
+    "id": 65514302
+  },
+  "marincess": {
+    "name": "Marincess",
+    "id": 47910940
+  },
+  "power patron": {
+    "name": "Power Patron",
+    "id": 70488851
+  },
+  "phantom knights": {
+    "name": "Phantom Knights",
+    "id": 26692769
+  },
+  "exosister": {
+    "name": "Exosister",
+    "id": 77675029
+  },
+  "fur hire": {
+    "name": "Fur Hire",
+    "id": 66023650
+  },
+  "naturia": {
+    "name": "Naturia",
+    "id": 29942771
+  },
+  "shaddoll": {
+    "name": "Shaddoll",
+    "id": 94977270
+  },
+  "traptrix": {
+    "name": "Traptrix",
+    "id": 73639099
+  },
+  "gem-knight": {
+    "name": "Gem-Knight",
+    "id": 51831560
+  },
+  "hero": {
+    "name": "HERO",
+    "id": 79979666
+  },
+  "true draco": {
+    "name": "True Draco",
+    "id": 58984738
+  },
+  "virtual world": {
+    "name": "Virtual World",
+    "id": 92519087
+  },
+  "d/d/d": {
+    "name": "D/D/D",
+    "id": 46593546
+  },
+  "toon": {
+    "name": "Toon",
+    "id": 45536531
+  },
+  "sacred beasts": {
+    "name": "Sacred Beasts",
+    "id": 7894706
+  },
+  "r.b.": {
+    "name": "R.B.",
+    "id": 32216688
+  },
+  "dark world": {
+    "name": "Dark World",
+    "id": 39552584
+  },
+  "dinosaurs": {
+    "name": "Dinosaurs",
+    "id": 44335251
+  },
+  "kozmo": {
+    "name": "Kozmo",
+    "id": 55885348
+  },
+  "mikanko": {
+    "name": "Mikanko",
+    "id": 81260679
+  },
+  "plant link": {
+    "name": "Plant Link",
+    "id": 76869711
+  },
+  "horus": {
+    "name": "Horus",
+    "id": 84941194
+  },
+  "scareclaw": {
+    "name": "Scareclaw",
+    "id": 82361809
+  },
+  "evil twin": {
+    "name": "Evil Twin",
+    "id": 93672138
+  },
+  "dinomorphia": {
+    "name": "Dinomorphia",
+    "id": 48832775
+  },
+  "p.u.n.k.": {
+    "name": "P.U.N.K.",
+    "id": 19535693
+  },
+  "monarch": {
+    "name": "Monarch",
+    "id": 23064604
+  },
+  "plunder patroll": {
+    "name": "Plunder Patroll",
+    "id": 67647362
+  },
+  "lyrilusc": {
+    "name": "Lyrilusc",
+    "id": 72971064
+  },
+  "synchron": {
+    "name": "Synchron",
+    "id": 13021682
+  },
+  "trains": {
+    "name": "Trains",
+    "id": 92359409
+  },
+  "regenesis": {
+    "name": "Regenesis",
+    "id": 95718355
+  },
+  "infernoid": {
+    "name": "Infernoid",
+    "id": 58446973
+  },
+  "dinosaur": {
+    "name": "Dinosaur",
+    "id": 44335251
+  },
+  "abc": {
+    "name": "ABC",
+    "id": 1561110
+  },
+  "pendulum magician": {
+    "name": "Pendulum Magician",
+    "id": 76794549
+  },
+  "paleozoic": {
+    "name": "Paleozoic",
+    "id": 61307542
+  },
+  "gouki": {
+    "name": "Gouki",
+    "id": 24073068
+  },
+  "@ignister": {
+    "name": "@Ignister",
+    "id": 30118811
+  },
+  "stun": {
+    "name": "Stun",
+    "id": 42009836
+  },
+  "k9": {
+    "name": "K9",
+    "id": 92248362
+  },
+  "cyber dragon": {
+    "name": "Cyber Dragon",
+    "id": 10443957
+  },
+  "gold pride": {
+    "name": "Gold Pride",
+    "id": 23512906
+  },
+  "performapal": {
+    "name": "Performapal",
+    "id": 47075569
+  },
+  "wind-up": {
+    "name": "Wind-Up",
+    "id": 16923472
+  },
+  "dragon ruler": {
+    "name": "Dragon Ruler",
+    "id": 30350202
+  },
+  "enneacraft": {
+    "name": "Enneacraft",
+    "id": 54842941
+  },
+  "gimmick puppet": {
+    "name": "Gimmick Puppet",
+    "id": 76290637
+  },
+  "subterror": {
+    "name": "Subterror",
+    "id": 16428514
+  },
+  "destiny hero": {
+    "name": "Destiny HERO",
+    "id": 62542673
+  },
+  "goblin biker": {
+    "name": "Goblin Biker",
+    "id": 24079759
+  },
+  "lightsworn": {
+    "name": "Lightsworn",
+    "id": 18843291
+  },
+  "clown crew": {
+    "name": "Clown Crew",
+    "id": 82159583
+  },
+  "primite": {
+    "name": "Primite",
+    "id": 63198739
+  },
+  "volcanic": {
+    "name": "Volcanic",
+    "id": 46412900
+  },
+  "dracoslayer": {
+    "name": "Dracoslayer",
+    "id": 92332424
+  },
+  "blackwing": {
+    "name": "Blackwing",
+    "id": 73218989
+  },
+  "dino rabbit": {
+    "name": "Dino Rabbit",
+    "id": 85138716
+  },
+  "mekk-knight": {
+    "name": "Mekk-Knight",
+    "id": 20537097
+  },
+  "exodia": {
+    "name": "Exodia",
+    "id": 33396948
+  },
+  "dogmatika": {
+    "name": "Dogmatika",
+    "id": 1984618
+  },
+  "madolche": {
+    "name": "Madolche",
+    "id": 37164373
+  },
+  "machina": {
+    "name": "Machina",
+    "id": 87074380
+  },
+  "mimighoul": {
+    "name": "Mimighoul",
+    "id": 86809440
+  },
+  "raidraptor": {
+    "name": "Raidraptor",
+    "id": 36429703
+  },
+  "qliphort": {
+    "name": "Qliphort",
+    "id": 27279764
+  },
+  "pendulum magicians": {
+    "name": "Pendulum Magicians",
+    "id": 14513273
+  },
+  "geargia": {
+    "name": "Geargia",
+    "id": 28912357
+  },
+  "inzektor": {
+    "name": "Inzektor",
+    "id": 68184115
+  },
+  "spellbook": {
+    "name": "Spellbook",
+    "id": 46448938
+  },
+  "chain burn": {
+    "name": "Chain Burn",
+    "id": 91623717
+  },
+  "crusadia": {
+    "name": "Crusadia",
+    "id": 72228247
+  },
+  "pendulum": {
+    "name": "Pendulum",
+    "id": 24094258
+  },
+  "majespecter": {
+    "name": "Majespecter",
+    "id": 5506791
+  },
+  "dark time wizard": {
+    "name": "Dark Time Wizard",
+    "id": 40235813
+  },
+  "constellar tellarknights": {
+    "name": "Constellar Tellarknights",
+    "id": 58858807
+  },
+  "earth machine": {
+    "name": "Earth Machine",
+    "id": 87074380
+  },
+  "synchro": {
+    "name": "Synchro",
+    "id": 68431965
+  },
+  "synchro good stuff": {
+    "name": "Synchro Good Stuff",
+    "id": 68431965
+  },
+  "gren maju": {
+    "name": "Gren Maju",
+    "id": 36584821
+  },
+  "metalfoes": {
+    "name": "Metalfoes",
+    "id": 33327029
+  },
+  "extra deck monarch": {
+    "name": "Extra Deck Monarch",
+    "id": 22842126
+  },
+  "bear deck": {
+    "name": "Bear Deck",
+    "id": 6353603
+  },
+  "battle pack 2 sealed": {
+    "name": "Battle Pack 2 Sealed",
+    "id": 10000000
+  },
+  "shark": {
+    "name": "Shark",
+    "id": 61496006
+  },
+  "generaider": {
+    "name": "Generaider",
+    "id": 68199168
+  },
+  "crystal beast": {
+    "name": "Crystal Beast",
+    "id": 36795102
+  },
+  "world chalice": {
+    "name": "World Chalice",
+    "id": 94677445
+  },
+  "danger!": {
+    "name": "Danger!",
+    "id": 70711847
+  },
+  "infernity": {
+    "name": "Infernity",
+    "id": 18724123
+  },
+  "x-saber": {
+    "name": "X-Saber",
+    "id": 52352005
+  },
+  "ashtra": {
+    "name": "Ashtra",
+    "id": 38114652
+  },
+  "adamancipator": {
+    "name": "Adamancipator",
+    "id": 9464441
+  },
+  "azamina": {
+    "name": "Azamina",
+    "id": 94845588
+  },
+  "tellarknight": {
+    "name": "Tellarknight",
+    "id": 42589641
+  },
+  "performage": {
+    "name": "Performage",
+    "id": 7563579
+  },
+  "bujin": {
+    "name": "Bujin",
+    "id": 32339440
+  },
+  "teledad": {
+    "name": "TeleDAD",
+    "id": 65192027
+  },
+  "witchcrafter": {
+    "name": "Witchcrafter",
+    "id": 9603252
+  },
+  "darklord": {
+    "name": "Darklord",
+    "id": 10136446
+  },
+  "ogdoadic": {
+    "name": "Ogdoadic",
+    "id": 36010310
+  },
+  "buster blader": {
+    "name": "Buster Blader",
+    "id": 11790356
+  },
+  "ghoti": {
+    "name": "Ghoti",
+    "id": 65910922
+  },
+  "gravekeeper's": {
+    "name": "Gravekeeper's",
+    "id": 47355498
+  },
+  "p.u.n.k": {
+    "name": "P.U.N.K",
+    "id": 19535693
+  },
+  "fire fist": {
+    "name": "Fire Fist",
+    "id": 96381979
+  },
+  "tachyon": {
+    "name": "Tachyon",
+    "id": 45710945
+  },
+  "magical musketeer": {
+    "name": "Magical Musketeer",
+    "id": 71791814
+  },
+  "six samurai": {
+    "name": "Six Samurai",
+    "id": 74752631
+  },
+  "magical musket": {
+    "name": "Magical Musket",
+    "id": 71791814
+  },
+  "gladiator beast": {
+    "name": "Gladiator Beast",
+    "id": 41470137
+  },
+  "code talker": {
+    "name": "Code Talker",
+    "id": 40669071
+  },
+  "libromancer": {
+    "name": "Libromancer",
+    "id": 71406430
+  },
+  "mystic mine": {
+    "name": "Mystic Mine",
+    "id": 76375976
+  },
+  "beetrooper": {
+    "name": "Beetrooper",
+    "id": 38229962
+  },
+  "tenyi": {
+    "name": "Tenyi",
+    "id": 23431858
+  },
+  "dracopal": {
+    "name": "Dracopal",
+    "id": 14733538
+  },
+  "satellarknight": {
+    "name": "Satellarknight",
+    "id": 42589641
+  },
+  "evilswarm": {
+    "name": "Evilswarm",
+    "id": 91279700
+  },
+  "agent": {
+    "name": "Agent",
+    "id": 64734921
+  },
+  "rokket": {
+    "name": "Rokket",
+    "id": 53481938
+  },
+  "onomat": {
+    "name": "Onomat",
+    "id": 6595475
+  },
+  "red dragon archfiend": {
+    "name": "Red Dragon Archfiend",
+    "id": 67809530
+  },
+  "dark magician": {
+    "name": "Dark Magician",
+    "id": 46986414
+  },
+  "solfachord": {
+    "name": "Solfachord",
+    "id": 55226153
+  },
+  "phantasm spiral": {
+    "name": "Phantasm Spiral",
+    "id": 2819435
+  },
+  "umi": {
+    "name": "Umi",
+    "id": 295517
+  },
+  "evil eye": {
+    "name": "Evil Eye",
+    "id": 82466274
+  },
+  "fluffal": {
+    "name": "Fluffal",
+    "id": 78778375
+  },
+  "phantom knight": {
+    "name": "Phantom Knight",
+    "id": 26692769
+  },
+  "stardust": {
+    "name": "Stardust",
+    "id": 44508094
+  },
+  "springans": {
+    "name": "Springans",
+    "id": 29601381
+  },
+  "sunavalon": {
+    "name": "Sunavalon",
+    "id": 93896655
+  },
+  "dragunity": {
+    "name": "Dragunity",
+    "id": 26577155
+  },
+  "branded despia": {
+    "name": "Branded Despia",
+    "id": 44146295
+  },
+  "dragonmaid": {
+    "name": "Dragonmaid",
+    "id": 41232647
+  },
+  "evil★twin": {
+    "name": "Evil★Twin",
+    "id": 36609518
+  },
+  "zefra": {
+    "name": "Zefra",
+    "id": 32354768
+  },
+  "dark warrior": {
+    "name": "Dark Warrior",
+    "id": 28985331
+  },
+  "darkworld": {
+    "name": "Darkworld",
+    "id": 34230233
+  },
+  "yang zing": {
+    "name": "Yang Zing",
+    "id": 65536818
+  },
+  "hieratic": {
+    "name": "Hieratic",
+    "id": 77901552
+  },
+  "chaos dragon": {
+    "name": "Chaos Dragon",
+    "id": 99365553
+  },
+  "chaos dragons": {
+    "name": "Chaos Dragons",
+    "id": 99365553
+  },
+  "gadget": {
+    "name": "Gadget",
+    "id": 41172955
+  },
+  "perfect circle": {
+    "name": "Perfect Circle",
+    "id": 73125233
+  },
+  "atlantis": {
+    "name": "Atlantis",
+    "id": 64603351
+  },
+  "megalith": {
+    "name": "Megalith",
+    "id": 99628747
+  },
+  "argostars": {
+    "name": "Argostars",
+    "id": 40706444
+  },
+  "shining sarcophagus": {
+    "name": "Shining Sarcophagus",
+    "id": 79791878
+  },
+  "vaalmonica": {
+    "name": "Vaalmonica",
+    "id": 5605529
+  },
+  "ice barrier": {
+    "name": "Ice Barrier",
+    "id": 52687916
+  },
+  "atlantean": {
+    "name": "Atlantean",
+    "id": 21565445
+  },
+  "t.g.": {
+    "name": "T.G.",
+    "id": 1315120
+  },
+  "abyss actor": {
+    "name": "Abyss Actor",
+    "id": 25629622
+  },
+  "8-axis otk": {
+    "name": "8-Axis OTK",
+    "id": 57314798
+  },
+  "ninja": {
+    "name": "Ninja",
+    "id": 95027497
+  },
+  "speedroid": {
+    "name": "Speedroid",
+    "id": 81275020
+  },
+  "resonator": {
+    "name": "Resonator",
+    "id": 62991792
+  },
+  "karakuri": {
+    "name": "Karakuri",
+    "id": 66976526
+  },
+  "the agents": {
+    "name": "The Agents",
+    "id": 91434602
+  },
+  "vaylantz": {
+    "name": "Vaylantz",
+    "id": 49131917
+  },
+  "burn": {
+    "name": "Burn",
+    "id": 91740879
+  },
+  "zombie": {
+    "name": "Zombie",
+    "id": 49959355
+  },
+  "final countdown": {
+    "name": "Final Countdown",
+    "id": 95308449
+  },
+  "frog": {
+    "name": "Frog",
+    "id": 9126351
+  },
+  "anti-meta": {
+    "name": "Anti-Meta",
+    "id": 42009836
+  },
+  "endymion": {
+    "name": "Endymion",
+    "id": 96228804
+  },
+  "master peace turbo": {
+    "name": "Master Peace Turbo",
+    "id": 21377582
+  },
+  "yosenju": {
+    "name": "Yosenju",
+    "id": 65247798
+  },
+  "domain monarch": {
+    "name": "Domain Monarch",
+    "id": 84171830
+  },
+  "artifact": {
+    "name": "Artifact",
+    "id": 20292186
+  },
+  "hand": {
+    "name": "Hand",
+    "id": 95929069
+  },
+  "harpie": {
+    "name": "Harpie",
+    "id": 17101624
+  },
+  "constellar": {
+    "name": "Constellar",
+    "id": 73964868
+  },
+  "twilight": {
+    "name": "Twilight",
+    "id": 94886282
+  },
+  "baboon": {
+    "name": "Baboon",
+    "id": 9817927
+  },
+  "pumpking": {
+    "name": "Pumpking",
+    "id": 81684048
+  },
+  "ryu-ge": {
+    "name": "Ryu-Ge",
+    "id": 92487128
+  },
+  "archfiend": {
+    "name": "Archfiend",
+    "id": 11248645
+  },
+  "rose dragon": {
+    "name": "Rose Dragon",
+    "id": 6560411
+  },
+  "a-to-z": {
+    "name": "A-to-Z",
+    "id": 75748977
+  },
+  "ancient gear": {
+    "name": "Ancient Gear",
+    "id": 83104731
+  },
+  "flower cardian": {
+    "name": "Flower Cardian",
+    "id": 33541430
+  },
+  "snake-eyes": {
+    "name": "Snake-Eyes",
+    "id": 9674034
+  },
+  "ra": {
+    "name": "Ra",
+    "id": 10000010
+  },
+  "earthbound": {
+    "name": "Earthbound",
+    "id": 72323266
+  },
+  "therion": {
+    "name": "Therion",
+    "id": 10604644
+  },
+  "evolzar": {
+    "name": "Evolzar",
+    "id": 74294676
+  },
+  "stellarknight": {
+    "name": "Stellarknight",
+    "id": 42589641
+  },
+  "vernusylph": {
+    "name": "Vernusylph",
+    "id": 55125728
+  },
+  "galaxy": {
+    "name": "Galaxy",
+    "id": 93717133
+  },
+  "morphtronic": {
+    "name": "Morphtronic",
+    "id": 93542102
+  },
+  "adventurer phantom knights": {
+    "name": "Adventurer Phantom Knights",
+    "id": 26692769
+  },
+  "ishizu tearlaments": {
+    "name": "Ishizu Tearlaments",
+    "id": 74078255
+  },
+  "predaplant": {
+    "name": "Predaplant",
+    "id": 89176044
+  },
+  "kaiju": {
+    "name": "Kaiju",
+    "id": 99330325
+  },
+  "tri-brigade ftk": {
+    "name": "Tri-Brigade FTK",
+    "id": 56343672
+  },
+  "myutant": {
+    "name": "Myutant",
+    "id": 6182103
+  },
+  "exorsister": {
+    "name": "Exorsister",
+    "id": 59242457
+  },
+  "60 card dragon link": {
+    "name": "60 Card Dragon Link",
+    "id": 73539069
+  },
+  "nordic": {
+    "name": "Nordic",
+    "id": 93483212
+  },
+  "pure adventurer": {
+    "name": "Pure Adventurer",
+    "id": 42198835
+  },
+  "agents": {
+    "name": "Agents",
+    "id": 55794644
+  },
+  "mekk-knight scars ftk": {
+    "name": "Mekk-Knight Scars FTK",
+    "id": 20537097
+  },
+  "red rose": {
+    "name": "Red Rose",
+    "id": 93708824
+  },
+  " swordsoul": {
+    "name": " Swordsoul",
+    "id": 47710198
+  },
+  "cyberdark": {
+    "name": "Cyberdark",
+    "id": 82562802
+  },
+  "dinosaur ftk": {
+    "name": "Dinosaur FTK",
+    "id": 90884403
+  },
+  "ruinforce ftk": {
+    "name": "Ruinforce FTK",
+    "id": 46033517
+  },
+  " buster blader": {
+    "name": " Buster Blader",
+    "id": 86240887
+  },
+  "numeron": {
+    "name": "Numeron",
+    "id": 42352091
+  },
+  "rokkets": {
+    "name": "Rokkets",
+    "id": 68464358
+  },
+  "time thief": {
+    "name": "Time Thief",
+    "id": 55285840
+  },
+  "pendulum ftk": {
+    "name": "Pendulum FTK",
+    "id": 63101919
+  },
+  "giant ballpark": {
+    "name": "Giant Ballpark",
+    "id": 58012707
+  },
+  "rhongo turbo": {
+    "name": "Rhongo Turbo",
+    "id": 63504681
+  },
+  "noble knight": {
+    "name": "Noble Knight",
+    "id": 92125819
+  },
+  "zombies": {
+    "name": "Zombies",
+    "id": 49959355
+  },
+  "windwitch": {
+    "name": "Windwitch",
+    "id": 50954680
+  },
+  " destiny hero": {
+    "name": " Destiny Hero",
+    "id": 9411399
+  },
+  "odd-eyes": {
+    "name": "Odd-Eyes",
+    "id": 14105623
+  },
+  "domain moanrch": {
+    "name": "Domain Moanrch",
+    "id": 84171830
+  },
+  "beatrice turbo": {
+    "name": "Beatrice Turbo",
+    "id": 27552504
+  },
+  "barrier stun": {
+    "name": "Barrier Stun",
+    "id": 84478195
+  },
+  "masked hero": {
+    "name": "Masked HERO",
+    "id": 58481572
+  },
+  "qliphport": {
+    "name": "Qliphport",
+    "id": 27279764
+  },
+  "qlihort": {
+    "name": "Qlihort",
+    "id": 27279764
+  },
+  "life equalizer burn": {
+    "name": "Life Equalizer Burn",
+    "id": 17178486
+  },
+  "dino": {
+    "name": "Dino",
+    "id": 37265642
+  },
+  "chaos": {
+    "name": "Chaos",
+    "id": 55878038
+  },
+  "bubble beat": {
+    "name": "Bubble Beat",
+    "id": 79979666
+  },
+  "anti meta": {
+    "name": "Anti Meta",
+    "id": 42009836
+  },
+  "plant synchro": {
+    "name": "Plant Synchro",
+    "id": 11747708
+  },
+  "frog monarch": {
+    "name": "Frog Monarch",
+    "id": 12538374
+  },
+  "quickdraw dandywarrior": {
+    "name": "Quickdraw Dandywarrior",
+    "id": 20932152
+  },
+  "cat": {
+    "name": "Cat",
+    "id": 14878871
+  },
+  "dark drain": {
+    "name": "Dark Drain",
+    "id": 82732705
+  },
+  "antimeta": {
+    "name": "Antimeta",
+    "id": 71564252
+  },
+  "diamond dude turbo": {
+    "name": "Diamond Dude Turbo",
+    "id": 13093792
+  },
+  "warrior toolbox": {
+    "name": "Warrior Toolbox",
+    "id": 32807846
+  }
+}
