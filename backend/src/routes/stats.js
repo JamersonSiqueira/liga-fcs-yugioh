@@ -10,12 +10,20 @@ router.get('/banlist/:id', async (req, res) => {
   try {
 
     // =========================
-    // 🔹 BASE CONSOLIDADA
+    // 🔹 BASE CONSOLIDADA (NORMALIZADA POR CASE/TRIM)
     // =========================
     const decksQuery = await pool.query(`
-      with base as (
+      with canonicos as (
         select
-          p.deck,
+          lower(trim(deck)) as deck_key,
+          mode() within group (order by trim(deck)) as deck_nome
+        from participacao_torneio
+        where deck is not null and trim(deck) <> ''
+        group by lower(trim(deck))
+      ),
+      base as (
+        select
+          c.deck_nome as deck,
 
           count(*) as uso,
 
@@ -34,13 +42,14 @@ router.get('/banlist/:id', async (req, res) => {
           ) as titulos
 
         from participacao_torneio p
+        join canonicos c on c.deck_key = lower(trim(p.deck))
         join torneio t on t.id = p.torneio_id
         join tipo_torneio tt on tt.id = t.tipo_id
 
         where t.banlist_id = $1
           and tt.formato_codigo = 'ADVANCED'
 
-        group by p.deck
+        group by c.deck_nome
       )
 
       select
@@ -80,9 +89,17 @@ router.get('/banlist/:id', async (req, res) => {
     // 🔹 RESULTADOS COMPLETOS (COM RANKING REAL)
     // =========================
     const resultadosQuery = await pool.query(`
-      with ranking as (
+      with canonicos as (
         select
-          p.deck,
+          lower(trim(deck)) as deck_key,
+          mode() within group (order by trim(deck)) as deck_nome
+        from participacao_torneio
+        where deck is not null and trim(deck) <> ''
+        group by lower(trim(deck))
+      ),
+      ranking as (
+        select
+          c.deck_nome as deck,
           p.jogador_id,
           j.nickname,
           t.nome as torneio_nome,
@@ -94,6 +111,7 @@ router.get('/banlist/:id', async (req, res) => {
           ) as colocacao_auto
 
         from participacao_torneio p
+        join canonicos c on c.deck_key = lower(trim(p.deck))
         join torneio t on t.id = p.torneio_id
         join jogador j on j.id = p.jogador_id
         join tipo_torneio tt on tt.id = t.tipo_id

@@ -178,9 +178,9 @@ router.get('/', async (req, res) => {
     const conditions = []
     const values = []
 
-    // 🔥 REGRA PRINCIPAL
+    // 🔥 REGRA PRINCIPAL: Torneios que já iniciaram (incluindo hoje)
     if (includeFuture !== 'true') {
-      conditions.push(`t.data_inicio < CURRENT_DATE`)
+      conditions.push(`t.data_inicio <= CURRENT_DATE`)
     }
 
     if (ano) {

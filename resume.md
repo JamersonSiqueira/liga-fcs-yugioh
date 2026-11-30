@@ -150,12 +150,21 @@ Com base no Score ordenado decrescente, os decks são agrupados em Tiers:
 - **Modal de Regras**: Explica detalhadamente aos usuários os 6 critérios de desempate.
 
 ### 2. **Torneios (`/torneios` e `/torneios/:id`)**
-- **Filtros por Ano, Formato e Banlist**: Permite explorar o histórico competitivo.
-- **Detalhamento do Torneio**: Mostra o deck de cada participante, vitórias/derrotas e a colocação obtida.
+- **Filtros por Categoria (`Todos`, `Liga FCS`, `Sem Ranking`, `👑 Top 8`)**: Permite explorar o histórico competitivo e filtrar especificamente a grande final do Top 8.
+- **Detalhamento do Torneio**: Mostra o deck de cada participante, vitórias/derrotas, colocação obtida e pódio visual.
+- **Identificação Especial do Top 8**: Badge dourado comemorativo `👑 Top 8 Final` e borda de destaque.
 
 ### 3. **Meta Call / Metagame (`/meta`)**
-- **Gráfico de Pizza (Recharts)**: Exibe a fatia de uso dos 5 decks mais populares na banlist selecionada.
-- **Visão por Tier (S, A, B, C)**: Cards interativos com *Winrate*, quantidade de *players únicos*, *tops* e *títulos*.
+- **Gráfico Donut Interativo**: Exibe a fatia de uso dos 5 decks mais populares na banlist selecionada com suporte a fotos oficiais nos arcos (`SVG Pattern`) ou modo de cores sólidas e totalizador central.
+- **Banners Temáticos de Decks**: Arte do monstro integrada em banner meio transparente no lado esquerdo com fade gradiente suave, otimizado para mobile e desktop.
+- **Visão por Tier (S, A, B, C / Rogue)**: Cards interativos com *Winrate*, quantidade de *players únicos*, *tops* e *títulos*.
+- **Catálogo Inteligente de Decks & Mokey Mokey ☁️**: Reconhecimento automático de mais de 300 arquétipos oficiais de torneio via base da YGOPRODeck, overrides da Liga FCS e fallback temático no Mokey Mokey para listas não catalogadas.
+- **Comando NPM de Sincronização (`npm run sync-decks`)**:
+  ```bash
+  cd frontend
+  npm run sync-decks
+  ```
+  Permite atualizar a base local de arquétipos oficiais com um clique diretamente da API do YGOPRODeck.
 - **Drilldown**: Expansão do card para visualizar os jogadores específicos que conquistaram posições com aquele deck.
 
 ### 4. **Página de Detalhes do Jogador (`/jogador/:id`)**
@@ -170,6 +179,7 @@ Com base no Score ordenado decrescente, os decks são agrupados em Tiers:
 
 ### 6. **Painel Administrativo (`/ajustes`)**
 - **Autenticação**: Protegido por modal de senha administrativa mantida em `localStorage`.
+- **Aba Top 8 (KCGN)**: Gestão completa da reta final do campeonato com lançamento de confrontos das 7 rodadas de Round Robin, confrontos finais (Grande Final e Disputa de 3º Lugar), definição do pódio e **botão para publicar/sincronizar o torneio oficial na lista de torneios (`/torneios`)** no Supabase.
 - **Aba Jogadores**: Cadastro, alteração de nickname/nome e exclusão.
 - **Aba Torneios**: Criação de torneios vinculados à banlist ativa, configuração de `top_cut` e tipo.
 - **Aba Participações**: Lançamento de partidas por jogador e deck com validação de unicidade (`jogador_id` + `torneio_id`).

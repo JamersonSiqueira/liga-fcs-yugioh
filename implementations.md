@@ -130,7 +130,26 @@ Implementação do sistema completo de Playoffs da Liga FCS para a elite dos 8 m
 
 ---
 
-### 3. Hall da Fama e Ligas Anteriores (Histórico Manual)
+### 3. ~~Redesign do Meta Call & Sincronização Inteligente de Decks~~ ✅ [CONCLUÍDO]
+> **Status:** ✅ Concluído e implementado.
+
+#### Objetivo Concluído
+Transformação do Meta Call em um dashboard analítico moderno inspirado no YGOPRODeck e Master Duel, integrando Donut Chart interativo com suporte a preenchimento por fotos dos arquétipos via SVG Patterns ou cores sólidas, banners temáticos horizontais com artes oficiais sem molduras rígidas, e sistema em 4 camadas de resolução de arquétipos.
+
+#### Sincronização de Decks (Comando NPM)
+Para atualizar o catálogo interno com novos arquétipos lançados pela Konami no futuro:
+```bash
+cd frontend
+npm run sync-decks
+```
+* **Script:** `frontend/scripts/syncDecks.js`
+* **Fonte:** API oficial da YGOPRODeck (`getTopArchetypes.php`)
+* **Destino:** `frontend/src/utils/ygoproArchetypes.json`
+* **Fallback:** *Mokey Mokey* ☁️ (`27288416`) para listas não catalogadas.
+
+---
+
+### 4. Hall da Fama e Ligas Anteriores (Histórico Manual)
 > **Branch Sugerida:** `feature/hall-da-fama`
 
 #### Objetivo
@@ -174,3 +193,16 @@ Dar crédito e registrar os campeões de edições passadas (ex: 2024, 2025 ou t
     * Ao selecionar **2027**: Exibe a nova temporada ativa zerada.
 * **Filtro no Admin:**
   * O painel administrativo terá filtro por ano nas abas de Torneios e Participações para evitar sobrecarga visual de anos anteriores.
+
+---
+
+### 5. Publicação Oficial do Top 8 em /torneios ✅ [CONCLUÍDO]
+* **Objetivo:** Permitir ao administrador, na aba `/ajustes` > Top 8, inserir o torneio final do Top 8 (7 rodadas KCGN + Grande Final + Disputa de 3º) diretamente na lista oficial de torneios (`/torneios`).
+* **Supabase / Banco de Dados:**
+  - Criado o `tipo_torneio` com nome `'Top 8'` (`modelo_codigo = 'SEM_RANKING'`, `entra_ranking = false`, `formato_codigo = 'ADVANCED'`), garantindo que o torneio final da temporada seja registrado com status oficial sem recalcular ou distorcer a tabela regular que os classificou.
+  - Adicionada a coluna `torneio_id` (UUID nullable) na tabela `top8_config` para vincular o torneio oficial e permitir atualizações idempotentes.
+* **Backend:**
+  - Endpoint `POST /top8/publicar-torneio` (com `adminMiddleware`): calcula as colocações oficiais de 1º a 8º lugar (campeão, vice, 3º e 4º vindos das finais, 5º ao 8º vindos da tabela das 7 rodadas), soma todas as vitórias/derrotas de sets/matches, registra o `torneio` com `tem_top_cut = true` e `top_cut = 8` e popula as 8 linhas em `participacao_torneio`.
+* **Frontend:**
+  - Card dedicado no painel `/ajustes` (aba Top 8) com campos de nome e data e botão `[ 🚀 Publicar em /torneios ]` / `[ 🔄 Atualizar / Sincronizar ]`.
+  - Na página `/torneios`, adicionado filtro `[ 👑 Top 8 ]` e badge dourado nos cards do torneio.
