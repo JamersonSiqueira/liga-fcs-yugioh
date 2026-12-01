@@ -740,14 +740,14 @@ function MetaCall() {
             <div className="bg-slate-950 p-3.5 rounded-xl border border-slate-800 text-xs space-y-2 mb-4 font-mono">
               <div className="text-amber-400 font-bold">Fórmula de Score:</div>
               <div className="text-sky-300">
-                Score = Uso + (Top Cut × 3) + (Títulos × 5) + (Winrate × 0.1)
+                Score = Saldo (V − D) + (Top Cut × 3) + (Títulos × 5) + (Winrate × 0.1)
               </div>
             </div>
 
             <ul className="text-xs text-slate-300 space-y-2 mb-6">
               <li className="flex items-start gap-2">
                 <span className="text-amber-400 font-bold">•</span>
-                <span><strong>Uso:</strong> Popularidade e frequência em que o deck foi levado às mesas.</span>
+                <span><strong>Saldo (V − D):</strong> Vitórias menos derrotas do deck, premiando desempenho real em vez de apenas volume de uso.</span>
               </li>
               <li className="flex items-start gap-2">
                 <span className="text-sky-400 font-bold">•</span>

@@ -68,7 +68,7 @@ router.get('/banlist/:id', async (req, res) => {
         end as winrate,
 
         (
-          uso * 1 +
+          (coalesce(vitorias, 0) - coalesce(derrotas, 0)) +
           top_cut * 3 +
           titulos * 5 +
           (
