@@ -248,6 +248,17 @@ function MetaCall() {
     return "C"
   }
 
+  // Empates no Score recebem o mesmo Tier pela posição do primeiro empatado
+  function assignTiers(decks) {
+    let rankIndex = 0
+    return decks.map((d, i) => {
+      if (i > 0 && Number(d.score).toFixed(4) !== Number(decks[i - 1].score).toFixed(4)) {
+        rankIndex = i
+      }
+      return { ...d, tier: getTier(rankIndex) }
+    })
+  }
+
   function getTierInfo(tier) {
     switch (tier) {
       case "S":
@@ -544,9 +555,7 @@ function MetaCall() {
               TIER LIST COMPETITIVA (S, A, B, C / ROGUE)
           ========================================================= */}
           {["S", "A", "B", "C"].map(tier => {
-            let decks = dados.decks
-              .map((d, i) => ({ ...d, tier: getTier(i) }))
-              .filter(d => d.tier === tier)
+            let decks = assignTiers(dados.decks).filter(d => d.tier === tier)
 
             if (tier === "C" && !mostrarTierC) {
               decks = decks.slice(0, 5)
