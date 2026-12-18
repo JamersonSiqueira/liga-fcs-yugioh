@@ -8,7 +8,7 @@ import Top8Showcase from "../components/Top8Showcase"
 function Ranking() {
   const [ranking, setRanking] = useState([])
   const [showHelp, setShowHelp] = useState(false)
-  const [showRegularTable, setShowRegularTable] = useState(true)
+  const [showRegularTable, setShowRegularTable] = useState(false)
 
   useEffect(() => {
     async function fetchData() {

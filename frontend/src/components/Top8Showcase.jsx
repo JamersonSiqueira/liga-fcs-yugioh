@@ -1,6 +1,8 @@
-import { useState, useEffect } from "react"
+import { useState, useEffect, useCallback, useRef } from "react"
 import { Link } from "react-router-dom"
 import { API_URL } from "../services/api"
+
+const TWITCH_CHANNEL = "Jameloncio"
 
 function Top8Showcase() {
   const [config, setConfig] = useState(null)
@@ -9,32 +11,78 @@ function Top8Showcase() {
   const [tabelaTop8, setTabelaTop8] = useState([])
   const [rodadaFiltro, setRodadaFiltro] = useState("rodada_1")
   const [loading, setLoading] = useState(true)
+  const [atualizando, setAtualizando] = useState(false)
+  const [ultimaAtualizacao, setUltimaAtualizacao] = useState(null)
+  const [mostrarStream, setMostrarStream] = useState(true)
+  const [mostrarChat, setMostrarChat] = useState(false)
+  const rodadaInicialDefinida = useRef(false)
+
+  const twitchParent = typeof window !== "undefined" ? window.location.hostname : "localhost"
+  const twitchPlayerUrl = `https://player.twitch.tv/?channel=${TWITCH_CHANNEL}&parent=${twitchParent}&autoplay=true&muted=true`
+  const twitchChatUrl = `https://www.twitch.tv/embed/${TWITCH_CHANNEL}/chat?parent=${twitchParent}&darkpopout`
+
+  const loadData = useCallback(async (silencioso = false) => {
+    try {
+      if (!silencioso) setLoading(true)
+      else setAtualizando(true)
+
+      const [resConfig, resClassificados, resPartidas] = await Promise.all([
+        fetch(`${API_URL}/top8/config`),
+        fetch(`${API_URL}/top8/classificados`),
+        fetch(`${API_URL}/top8/partidas`)
+      ])
+
+      if (resConfig.ok) setConfig(await resConfig.json())
+      if (resClassificados.ok) setClassificados(await resClassificados.json())
+      if (resPartidas.ok) {
+        const data = await resPartidas.json()
+        const listaPartidas = data.partidas || []
+        setPartidas(listaPartidas)
+        setTabelaTop8(data.classificacao_top8 || [])
+
+        // Seleciona automaticamente a rodada mais recente em andamento na carga inicial
+        if (!rodadaInicialDefinida.current && listaPartidas.length > 0) {
+          const rodadasComJogos = listaPartidas
+            .filter(p => p.rodada.startsWith("rodada_"))
+            .sort((a, b) => {
+              const numA = parseInt(a.rodada.replace("rodada_", ""), 10) || 0
+              const numB = parseInt(b.rodada.replace("rodada_", ""), 10) || 0
+              return numA - numB
+            })
+
+          const emAndamento = rodadasComJogos.find(p => !p.concluida)
+          if (emAndamento) {
+            setRodadaFiltro(emAndamento.rodada)
+          } else if (rodadasComJogos.length > 0) {
+            setRodadaFiltro(rodadasComJogos[rodadasComJogos.length - 1].rodada)
+          }
+          rodadaInicialDefinida.current = true
+        }
+      }
+      setUltimaAtualizacao(new Date())
+    } catch (err) {
+      console.error("Erro ao carregar Top 8 showcase:", err)
+    } finally {
+      setLoading(false)
+      setAtualizando(false)
+    }
+  }, [])
 
   useEffect(() => {
-    async function loadData() {
-      try {
-        const [resConfig, resClassificados, resPartidas] = await Promise.all([
-          fetch(`${API_URL}/top8/config`),
-          fetch(`${API_URL}/top8/classificados`),
-          fetch(`${API_URL}/top8/partidas`)
-        ])
+    loadData(false)
+  }, [loadData])
 
-        if (resConfig.ok) setConfig(await resConfig.json())
-        if (resClassificados.ok) setClassificados(await resClassificados.json())
-        if (resPartidas.ok) {
-          const data = await resPartidas.json()
-          setPartidas(data.partidas || [])
-          setTabelaTop8(data.classificacao_top8 || [])
-        }
-      } catch (err) {
-        console.error("Erro ao carregar Top 8 showcase:", err)
-      } finally {
-        setLoading(false)
-      }
-    }
+  // Atualização automática em tempo real a cada 30s durante rodadas/finais
+  useEffect(() => {
+    const faseAtual = config?.fase_atual
+    if (faseAtual !== "rodadas" && faseAtual !== "finais") return
 
-    loadData()
-  }, [])
+    const interval = setInterval(() => {
+      loadData(true)
+    }, 30000)
+
+    return () => clearInterval(interval)
+  }, [config?.fase_atual, loadData])
 
   if (loading || !config || classificados.length === 0) {
     return null
@@ -320,101 +368,212 @@ function Top8Showcase() {
       )}
 
       {/* =========================================================
-          📊 TABELA E CONFRONTOS DAS 7 RODADAS (ROUND ROBIN)
+          📺 TRANSMISSÃO AO VIVO (TWITCH) + 📊 TABELA E REPORTS (7 RODADAS)
       ========================================================= */}
-      {tabelaTop8.length > 0 && (
-        <div className="bg-slate-900 border border-slate-800 rounded-2xl p-3.5 sm:p-6 md:p-8">
-          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 mb-4">
+      {(fase === "rodadas" || fase === "finais" || tabelaTop8.length > 0) && (
+        <div className="bg-slate-900 border border-slate-800 rounded-2xl p-3.5 sm:p-6 md:p-8 space-y-6">
+
+          {/* CABEÇALHO DA CENTRAL AO VIVO */}
+          <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-3 border-b border-slate-800/80 pb-4">
             <div>
-              <h3 className="text-lg sm:text-xl font-bold text-white flex items-center gap-2">
-                ⚔️ Tabela da Fase de 7 Rodadas (Todos contra Todos)
-              </h3>
-              <p className="text-xs text-slate-400 mt-0.5">
+              <div className="flex flex-wrap items-center gap-2">
+                <h3 className="text-lg sm:text-xl font-bold text-white flex items-center gap-2">
+                  <span>⚔️ Reports & Transmissão ao Vivo • Top 8</span>
+                </h3>
+                <a
+                  href={`https://www.twitch.tv/${TWITCH_CHANNEL}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-purple-500/20 text-purple-300 border border-purple-500/40 hover:bg-purple-500/30 transition"
+                >
+                  <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse" />
+                  <span>Twitch • {TWITCH_CHANNEL}</span>
+                </a>
+              </div>
+              <p className="text-xs text-slate-400 mt-1">
                 1º e 2º avançam para a Grande Final • 3º e 4º disputam o 3º lugar
+                {ultimaAtualizacao && (
+                  <span className="text-slate-500 ml-2">
+                    • Atualizado às {ultimaAtualizacao.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit", second: "2-digit" })}
+                  </span>
+                )}
               </p>
+            </div>
+
+            {/* CONTROLES DA TRANSMISSÃO E TEMPO REAL */}
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                onClick={() => loadData(true)}
+                disabled={atualizando}
+                className="text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-400 border border-slate-700 transition flex items-center gap-1.5 disabled:opacity-50"
+                title="Atualizar placares e classificação agora"
+              >
+                <span className={atualizando ? "animate-spin" : ""}>🔄</span>
+                <span>{atualizando ? "Atualizando..." : "Atualizar"}</span>
+              </button>
+
+              {mostrarStream && (
+                <button
+                  onClick={() => setMostrarChat(prev => !prev)}
+                  className={`text-xs font-semibold px-3 py-1.5 rounded-lg border transition flex items-center gap-1.5 ${mostrarChat
+                    ? "bg-purple-600/30 text-purple-200 border-purple-500/60"
+                    : "bg-slate-800 hover:bg-slate-700 text-slate-300 border-slate-700"
+                    }`}
+                >
+                  <span>💬</span>
+                  <span>{mostrarChat ? "Ocultar Chat" : "Abrir Chat"}</span>
+                </button>
+              )}
+
+              <button
+                onClick={() => setMostrarStream(prev => !prev)}
+                className="text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition flex items-center gap-1.5"
+              >
+                <span>📺</span>
+                <span>{mostrarStream ? "Ocultar Live" : "Assistir Live"}</span>
+              </button>
             </div>
           </div>
 
-          {/* DICA DE SCROLL PARA MOBILE */}
-          <div className="sm:hidden flex items-center justify-between text-[11px] text-sky-400/80 bg-sky-950/30 border border-sky-500/20 px-2.5 py-1.5 rounded-lg mb-3">
-            <span>👉 Deslize horizontalmente para ver a tabela completa</span>
-            <span className="font-bold">↔️</span>
-          </div>
+          {/* LAYOUT EMPILHADO: STREAM TWITCH GRANDE EM CIMA + TABELA DE CLASSIFICAÇÃO EMBAIXO */}
+          <div className="space-y-6">
 
-          {/* TABELA DE CLASSIFICAÇÃO INTERNA DO TOP 8 */}
-          <div className="overflow-x-auto mb-4 border border-slate-800/80 rounded-xl">
-            <table className="w-full text-left text-sm min-w-[620px]">
-              <thead className="text-xs uppercase text-slate-400 bg-slate-950/60 border-b border-slate-800">
-                <tr>
-                  <th className="w-12 text-center py-3">Pos</th>
-                  <th className="min-w-[150px]">Duelista</th>
-                  <th className="w-14 text-center whitespace-nowrap">Jogos</th>
-                  <th className="w-10 text-center">V</th>
-                  <th className="w-10 text-center">D</th>
-                  <th className="w-12 text-center" title="Dupla Derrota por Tempo Esgotado">DL</th>
-                  <th className="w-14 text-center whitespace-nowrap">Saldo</th>
-                  <th className="w-16 text-center whitespace-nowrap">Pontos</th>
-                  <th className="w-32 text-center whitespace-nowrap">Destino</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-800/80">
-                {tabelaTop8.map((j) => (
-                  <tr key={j.jogador_id} className="hover:bg-slate-800/30 transition">
-                    <td className="w-12 text-center py-2.5 font-bold text-amber-400">{j.posicao}º</td>
-                    <td className="min-w-[150px] font-semibold text-white">
-                      <div className="flex items-center gap-2">
-                        {j.foto_url ? (
-                          <img src={j.foto_url} alt="" className="w-6 h-6 rounded-full object-cover shrink-0" />
-                        ) : (
-                          <div className="w-6 h-6 rounded-full bg-slate-700 flex items-center justify-center text-[10px] shrink-0">👤</div>
-                        )}
-                        <Link to={`/jogador/${j.jogador_id}`} className="hover:text-sky-400 transition truncate">
-                          {j.nickname}
-                        </Link>
+            {/* PLAYER DA TWITCH EM DESTAQUE + CHAT OPCIONAL AO LADO NO DESKTOP */}
+            {mostrarStream && (
+              <div className={`grid grid-cols-1 gap-4 items-stretch ${mostrarChat ? "lg:grid-cols-12" : ""}`}>
+                <div className={mostrarChat ? "lg:col-span-8" : "w-full"}>
+                  <div className="bg-slate-950 border border-purple-500/40 rounded-xl overflow-hidden shadow-2xl h-full flex flex-col">
+                    <div className="aspect-video w-full bg-black relative">
+                      <iframe
+                        src={twitchPlayerUrl}
+                        title={`Transmissão ao vivo Twitch - ${TWITCH_CHANNEL}`}
+                        className="w-full h-full border-0"
+                        allowFullScreen
+                        allow="autoplay; fullscreen"
+                      />
+                    </div>
+
+                    <div className="px-4 py-2.5 bg-slate-950/90 border-t border-slate-800 flex items-center justify-between gap-2 text-xs">
+                      <div className="flex items-center gap-2 min-w-0">
+                        <span className="w-2 h-2 rounded-full bg-purple-400 shrink-0" />
+                        <span className="font-bold text-slate-200 truncate">
+                          twitch.tv/{TWITCH_CHANNEL}
+                        </span>
                       </div>
-                    </td>
-                    <td className="w-14 text-center text-slate-300 whitespace-nowrap font-mono text-xs">{j.jogos}/7</td>
-                    <td className="w-10 text-center font-bold text-green-400">{j.vitorias}</td>
-                    <td className="w-10 text-center text-red-400">{j.derrotas}</td>
-                    
-                    {/* COLUNA DL COM LARGURA E CENTRO PADRONIZADOS */}
-                    <td className="w-12 text-center">
-                      {j.double_losses > 0 ? (
-                        <span className="inline-flex items-center justify-center w-6 h-5 rounded bg-amber-500/15 border border-amber-500/40 text-[11px] font-bold text-amber-300">
-                          {j.double_losses}
-                        </span>
-                      ) : (
-                        <span className="inline-flex items-center justify-center w-6 h-5 text-slate-600 font-mono">-</span>
-                      )}
-                    </td>
+                      <a
+                        href={`https://www.twitch.tv/${TWITCH_CHANNEL}`}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="text-purple-400 hover:text-purple-300 font-semibold whitespace-nowrap transition"
+                      >
+                        Abrir na Twitch ↗
+                      </a>
+                    </div>
+                  </div>
+                </div>
 
-                    <td className="w-14 text-center text-slate-300 whitespace-nowrap font-mono text-xs">{j.saldo_sets > 0 ? `+${j.saldo_sets}` : j.saldo_sets}</td>
-                    <td className="w-16 text-center font-extrabold text-white text-base">{j.pontos}</td>
-                    
-                    <td className="w-32 text-center whitespace-nowrap">
-                      {j.posicao <= 2 ? (
-                        <span className="inline-block text-[11px] font-bold bg-yellow-500/20 text-yellow-300 px-2 py-0.5 rounded border border-yellow-500/30">
-                          🏆 Grande Final
-                        </span>
-                      ) : j.posicao <= 4 ? (
-                        <span className="inline-block text-[11px] font-bold bg-sky-500/20 text-sky-300 px-2 py-0.5 rounded border border-sky-500/30">
-                          🥉 Disputa 3º
-                        </span>
-                      ) : (
-                        <span className="text-[11px] text-slate-500">Eliminado</span>
-                      )}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+                {/* CHAT EMBUTIDO DA TWITCH (EXPANSÍVEL AO LADO NO DESKTOP) */}
+                {mostrarChat && (
+                  <div className="lg:col-span-4 bg-slate-950 border border-slate-800 rounded-xl overflow-hidden shadow-xl min-h-[320px] lg:min-h-0">
+                    <iframe
+                      src={twitchChatUrl}
+                      title={`Chat Twitch - ${TWITCH_CHANNEL}`}
+                      className="w-full h-full border-0"
+                    />
+                  </div>
+                )}
+              </div>
+            )}
 
-          <div className="flex items-center gap-2 text-[11px] text-slate-400 bg-slate-850/80 p-2.5 rounded-lg border border-slate-800 mb-8">
-            <span className="text-amber-400 text-sm">⏱️</span>
-            <span>
-              <strong className="text-slate-300">Regra de Tempo de Partida:</strong> Ao término dos 50 minutos de rodada sem um duelista atingir 2 vitórias, ambos recebem <strong className="text-red-400">Derrota (Double Loss)</strong> e 0 pontos. Nas Finais não há limite de tempo.
-            </span>
+            {/* TABELA DE JOGOS EM TEMPO REAL (EMBAIXO DO PLAYER) */}
+            <div className="min-w-0">
+              {/* DICA DE SCROLL PARA MOBILE */}
+              <div className="sm:hidden flex items-center justify-between text-[11px] text-sky-400/80 bg-sky-950/30 border border-sky-500/20 px-2.5 py-1.5 rounded-lg mb-3">
+                <span>👉 Deslize horizontalmente para ver a tabela completa</span>
+                <span className="font-bold">↔️</span>
+              </div>
+
+              {tabelaTop8.length === 0 ? (
+                <div className="bg-slate-950/60 border border-slate-800 rounded-xl p-8 text-center text-slate-400 text-sm">
+                  Aguardando os primeiros resultados das rodadas para montar a tabela de classificação em tempo real.
+                </div>
+              ) : (
+                <div className="overflow-x-auto mb-3 border border-slate-800/80 rounded-xl">
+                  <table className="w-full text-left text-xs sm:text-sm min-w-[540px]">
+                    <thead className="text-[11px] uppercase text-slate-400 bg-slate-950/60 border-b border-slate-800">
+                      <tr>
+                        <th className="w-10 text-center py-3">Pos</th>
+                        <th className="min-w-[130px]">Duelista</th>
+                        <th className="w-12 text-center whitespace-nowrap">Jogos</th>
+                        <th className="w-9 text-center">V</th>
+                        <th className="w-9 text-center">D</th>
+                        <th className="w-10 text-center" title="Dupla Derrota por Tempo Esgotado">DL</th>
+                        <th className="w-12 text-center whitespace-nowrap">Saldo</th>
+                        <th className="w-14 text-center whitespace-nowrap">Pontos</th>
+                        <th className="w-32 text-center whitespace-nowrap">Destino</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-800/80">
+                      {tabelaTop8.map((j) => (
+                        <tr key={j.jogador_id} className="hover:bg-slate-800/30 transition">
+                          <td className="w-10 text-center py-2.5 font-bold text-amber-400">{j.posicao}º</td>
+                          <td className="min-w-[130px] font-semibold text-white">
+                            <div className="flex items-center gap-2">
+                              {j.foto_url ? (
+                                <img src={j.foto_url} alt="" className="w-6 h-6 rounded-full object-cover shrink-0" />
+                              ) : (
+                                <div className="w-6 h-6 rounded-full bg-slate-700 flex items-center justify-center text-[10px] shrink-0">👤</div>
+                              )}
+                              <Link to={`/jogador/${j.jogador_id}`} className="hover:text-sky-400 transition truncate">
+                                {j.nickname}
+                              </Link>
+                            </div>
+                          </td>
+                          <td className="w-12 text-center text-slate-300 whitespace-nowrap font-mono text-xs">{j.jogos}/7</td>
+                          <td className="w-9 text-center font-bold text-green-400">{j.vitorias}</td>
+                          <td className="w-9 text-center text-red-400">{j.derrotas}</td>
+
+                          {/* COLUNA DL COM LARGURA E CENTRO PADRONIZADOS */}
+                          <td className="w-10 text-center">
+                            {j.double_losses > 0 ? (
+                              <span className="inline-flex items-center justify-center w-6 h-5 rounded bg-amber-500/15 border border-amber-500/40 text-[11px] font-bold text-amber-300">
+                                {j.double_losses}
+                              </span>
+                            ) : (
+                              <span className="inline-flex items-center justify-center w-6 h-5 text-slate-600 font-mono">-</span>
+                            )}
+                          </td>
+
+                          <td className="w-12 text-center text-slate-300 whitespace-nowrap font-mono text-xs">{j.saldo_sets > 0 ? `+${j.saldo_sets}` : j.saldo_sets}</td>
+                          <td className="w-14 text-center font-extrabold text-white text-sm sm:text-base">{j.pontos}</td>
+
+                          <td className="w-32 text-center whitespace-nowrap">
+                            {j.posicao <= 2 ? (
+                              <span className="inline-block text-[11px] font-bold bg-yellow-500/20 text-yellow-300 px-2 py-0.5 rounded border border-yellow-500/30">
+                                🏆 Grande Final
+                              </span>
+                            ) : j.posicao <= 4 ? (
+                              <span className="inline-block text-[11px] font-bold bg-sky-500/20 text-sky-300 px-2 py-0.5 rounded border border-sky-500/30">
+                                🥉 Disputa 3º
+                              </span>
+                            ) : (
+                              <span className="text-[11px] text-slate-500">Eliminado</span>
+                            )}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+
+              <div className="flex items-center gap-2 text-[11px] text-slate-400 bg-slate-850/80 p-2.5 rounded-lg border border-slate-800">
+                <span className="text-amber-400 text-sm">⏱️</span>
+                <span>
+                  <strong className="text-slate-300">Regra de Tempo:</strong> Ao término dos 50 minutos sem um duelista atingir 2 vitórias, ambos recebem <strong className="text-red-400">Derrota (Double Loss)</strong> e 0 pontos. Nas Finais não há limite de tempo.
+                </span>
+              </div>
+            </div>
           </div>
 
           {/* VISUALIZADOR DAS RODADAS */}
@@ -428,11 +587,10 @@ function Top8Showcase() {
                 <button
                   key={num}
                   onClick={() => setRodadaFiltro(`rodada_${num}`)}
-                  className={`px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
-                    rodadaFiltro === `rodada_${num}`
-                      ? "bg-sky-600 text-white shadow"
-                      : "bg-slate-800 text-slate-400 hover:text-white"
-                  }`}
+                  className={`px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold transition ${rodadaFiltro === `rodada_${num}`
+                    ? "bg-sky-600 text-white shadow"
+                    : "bg-slate-800 text-slate-400 hover:text-white"
+                    }`}
                 >
                   Rodada {num}
                 </button>
@@ -447,11 +605,10 @@ function Top8Showcase() {
                   return (
                     <div
                       key={p.id}
-                      className={`rounded-xl p-2.5 sm:p-3 flex flex-col justify-between transition ${
-                        isDoubleLoss
-                          ? "bg-gradient-to-r from-red-950/30 via-slate-850 to-red-950/30 border-2 border-red-500/50 shadow-md"
-                          : "bg-slate-800/60 border border-slate-700/60"
-                      }`}
+                      className={`rounded-xl p-2.5 sm:p-3 flex flex-col justify-between transition ${isDoubleLoss
+                        ? "bg-gradient-to-r from-red-950/30 via-slate-850 to-red-950/30 border-2 border-red-500/50 shadow-md"
+                        : "bg-slate-800/60 border border-slate-700/60"
+                        }`}
                     >
                       {isDoubleLoss && (
                         <div className="flex flex-wrap items-center justify-between pb-1.5 mb-2 border-b border-red-500/20 text-[10px] gap-1">
@@ -477,11 +634,10 @@ function Top8Showcase() {
 
                         {/* PLACAR CENTRALIZADO QUE NUNCA QUEBRA */}
                         <div className="px-1 sm:px-2 shrink-0">
-                          <span className={`inline-flex items-center justify-center min-w-[56px] sm:min-w-[68px] px-2 sm:px-3 py-1 rounded border text-xs sm:text-sm font-black whitespace-nowrap tabular-nums shadow-inner ${
-                            isDoubleLoss
-                              ? "bg-red-950/90 text-red-300 border-red-500/60"
-                              : "bg-slate-900 text-white border-slate-700"
-                          }`}>
+                          <span className={`inline-flex items-center justify-center min-w-[56px] sm:min-w-[68px] px-2 sm:px-3 py-1 rounded border text-xs sm:text-sm font-black whitespace-nowrap tabular-nums shadow-inner ${isDoubleLoss
+                            ? "bg-red-950/90 text-red-300 border-red-500/60"
+                            : "bg-slate-900 text-white border-slate-700"
+                            }`}>
                             {p.concluida ? `${p.vitorias_j1} x ${p.vitorias_j2}` : "vs"}
                           </span>
                         </div>

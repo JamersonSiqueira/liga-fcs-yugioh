@@ -1,5 +1,4 @@
 import { useState, useEffect } from "react"
-import { Link } from "react-router-dom"
 import { fetchAdmin } from "../../services/adminFetch"
 import { API_URL } from "../../services/api"
 
@@ -18,11 +17,6 @@ function AdminTop8Manager() {
   const [novoV2, setNovoV2] = useState(0)
   const [salvandoNova, setSalvandoNova] = useState(false)
   const [feedback, setFeedback] = useState(null)
-
-  // Publicação em /torneios
-  const [nomeTorneio, setNomeTorneio] = useState("Top 8 FCS 2026")
-  const [dataTorneio, setDataTorneio] = useState(() => new Date().toISOString().split("T")[0])
-  const [publicandoTorneio, setPublicandoTorneio] = useState(false)
 
   async function carregarDados() {
     try {
@@ -172,37 +166,6 @@ function AdminTop8Manager() {
     }
   }
 
-  async function publicarTorneio() {
-    if (!confirm("Deseja inserir/sincronizar este Top 8 na lista oficial de torneios (/torneios)?")) return
-
-    try {
-      setPublicandoTorneio(true)
-      const res = await fetchAdmin(`${API_URL}/top8/publicar-torneio`, {
-        method: "POST",
-        body: JSON.stringify({
-          nome: nomeTorneio,
-          data_inicio: dataTorneio
-        })
-      })
-
-      const data = await res.json()
-      if (res && res.ok) {
-        setFeedback({
-          tipo: "sucesso",
-          msg: data.message || "Torneio publicado com sucesso em /torneios!",
-          torneioId: data.torneio_id
-        })
-        carregarDados()
-      } else {
-        alert(data.error || "Erro ao publicar torneio.")
-      }
-    } catch (e) {
-      alert("Erro ao conectar ao servidor.")
-    } finally {
-      setPublicandoTorneio(false)
-    }
-  }
-
   if (loading && !config) {
     return <p className="text-white">Carregando dados do Top 8...</p>
   }
@@ -222,11 +185,10 @@ function AdminTop8Manager() {
 
       {/* FEEDBACK BANNER */}
       {feedback && (
-        <div className={`p-4 rounded-xl text-sm border flex items-center justify-between shadow ${
-          feedback.tipo === "sucesso"
-            ? "bg-green-500/10 border-green-500/30 text-green-300"
-            : "bg-red-500/10 border-red-500/30 text-red-300"
-        }`}>
+        <div className={`p-4 rounded-xl text-sm border flex items-center justify-between shadow ${feedback.tipo === "sucesso"
+          ? "bg-green-500/10 border-green-500/30 text-green-300"
+          : "bg-red-500/10 border-red-500/30 text-red-300"
+          }`}>
           <span className="font-semibold">{feedback.msg}</span>
           <button onClick={() => setFeedback(null)} className="text-xs px-2 py-1 rounded hover:bg-slate-800">✕</button>
         </div>
@@ -382,11 +344,10 @@ function AdminTop8Manager() {
             <button
               key={num}
               onClick={() => setRodadaAtiva(`rodada_${num}`)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
-                rodadaAtiva === `rodada_${num}`
-                  ? "bg-sky-600 text-white shadow"
-                  : "bg-slate-800 text-slate-400 hover:text-white"
-              }`}
+              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition ${rodadaAtiva === `rodada_${num}`
+                ? "bg-sky-600 text-white shadow"
+                : "bg-slate-800 text-slate-400 hover:text-white"
+                }`}
             >
               Rodada {num}
             </button>
@@ -394,22 +355,20 @@ function AdminTop8Manager() {
 
           <button
             onClick={() => setRodadaAtiva("final")}
-            className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition ${
-              rodadaAtiva === "final"
-                ? "bg-amber-500 text-slate-950 shadow"
-                : "bg-slate-800 text-amber-400 hover:bg-slate-700"
-            }`}
+            className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition ${rodadaAtiva === "final"
+              ? "bg-amber-500 text-slate-950 shadow"
+              : "bg-slate-800 text-amber-400 hover:bg-slate-700"
+              }`}
           >
             🏆 Grande Final
           </button>
 
           <button
             onClick={() => setRodadaAtiva("terceiro_lugar")}
-            className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition ${
-              rodadaAtiva === "terceiro_lugar"
-                ? "bg-sky-500 text-slate-950 shadow"
-                : "bg-slate-800 text-sky-400 hover:bg-slate-700"
-            }`}
+            className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition ${rodadaAtiva === "terceiro_lugar"
+              ? "bg-sky-500 text-slate-950 shadow"
+              : "bg-slate-800 text-sky-400 hover:bg-slate-700"
+              }`}
           >
             🥉 Disputa 3º Lugar
           </button>
@@ -586,72 +545,6 @@ function AdminTop8Manager() {
                 </option>
               ))}
             </select>
-          </div>
-        </div>
-      </div>
-
-      {/* 5. PUBLICAR TORNEIO EM /TORNEIOS */}
-      <div className="bg-slate-900 border border-sky-500/40 rounded-xl p-6 shadow-xl relative overflow-hidden">
-        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 mb-4">
-          <div>
-            <h3 className="text-lg font-bold text-white flex items-center gap-2">
-              <span>🏆 Publicação Oficial do Torneio em /torneios</span>
-              {config?.torneio_id && (
-                <span className="text-xs bg-green-500/20 text-green-300 border border-green-500/40 px-2 py-0.5 rounded-full font-bold">
-                  ✓ Publicado
-                </span>
-              )}
-            </h3>
-            <p className="text-xs text-slate-400 mt-0.5">
-              Insere o Top 8 como torneio oficial no Supabase com tipo "Top 8", registrando os 8 duelistas, seus decks e suas colocações oficiais de 1º a 8º.
-            </p>
-          </div>
-
-          {config?.torneio_id && (
-            <Link
-              to={`/torneios/${config.torneio_id}`}
-              target="_blank"
-              className="text-xs font-semibold px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white transition flex items-center gap-1 shrink-0"
-            >
-              <span>🔗 Ver em /torneios</span>
-            </Link>
-          )}
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end bg-slate-800/60 p-4 rounded-xl border border-slate-700/80">
-          <div className="sm:col-span-6">
-            <label className="block text-xs font-bold text-slate-300 uppercase mb-1">
-              Nome do Torneio:
-            </label>
-            <input
-              type="text"
-              value={nomeTorneio}
-              onChange={(e) => setNomeTorneio(e.target.value)}
-              placeholder="Ex: Top 8 FCS 2026"
-              className="w-full bg-slate-900 border border-slate-700 rounded p-2 text-xs text-white"
-            />
-          </div>
-
-          <div className="sm:col-span-3">
-            <label className="block text-xs font-bold text-slate-300 uppercase mb-1">
-              Data do Evento:
-            </label>
-            <input
-              type="date"
-              value={dataTorneio}
-              onChange={(e) => setDataTorneio(e.target.value)}
-              className="w-full bg-slate-900 border border-slate-700 rounded p-2 text-xs text-white"
-            />
-          </div>
-
-          <div className="sm:col-span-3">
-            <button
-              onClick={publicarTorneio}
-              disabled={publicandoTorneio}
-              className="w-full bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 disabled:opacity-50 text-slate-950 font-black py-2.5 px-3 rounded text-xs transition shadow-lg flex items-center justify-center gap-1.5"
-            >
-              <span>{publicandoTorneio ? "Publicando..." : config?.torneio_id ? "🔄 Atualizar / Sincronizar" : "🚀 Publicar em /torneios"}</span>
-            </button>
           </div>
         </div>
       </div>
