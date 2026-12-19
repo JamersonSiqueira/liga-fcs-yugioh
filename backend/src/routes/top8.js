@@ -23,14 +23,20 @@ router.get('/config', async (req, res) => {
         c.torneio_id,
         j1.nickname as campeao_nickname,
         j1.foto_url as campeao_foto,
+        p1.deck as campeao_deck,
         j2.nickname as vice_nickname,
         j2.foto_url as vice_foto,
+        p2.deck as vice_deck,
         j3.nickname as terceiro_nickname,
-        j3.foto_url as terceiro_foto
+        j3.foto_url as terceiro_foto,
+        p3.deck as terceiro_deck
       from top8_config c
       left join jogador j1 on j1.id = c.campeao_id
       left join jogador j2 on j2.id = c.vice_id
       left join jogador j3 on j3.id = c.terceiro_id
+      left join participacao_torneio p1 on p1.torneio_id = c.torneio_id and p1.jogador_id = c.campeao_id
+      left join participacao_torneio p2 on p2.torneio_id = c.torneio_id and p2.jogador_id = c.vice_id
+      left join participacao_torneio p3 on p3.torneio_id = c.torneio_id and p3.jogador_id = c.terceiro_id
       where c.ano = 2026
       limit 1
     `)
@@ -114,6 +120,14 @@ router.get('/classificados', async (req, res) => {
         j.nome,
         j.foto_url,
         (
+          select pt.deck
+          from participacao_torneio pt
+          join top8_config tc on tc.torneio_id = pt.torneio_id
+          where tc.ano = 2026
+            and pt.jogador_id = tr.jogador_id
+          limit 1
+        ) as deck_top8,
+        (
           select p.deck
           from participacao_torneio p
           where p.jogador_id = tr.jogador_id
@@ -169,44 +183,67 @@ router.get('/partidas', async (req, res) => {
         p.id asc
     `)
 
-    // Calcular tabela de classificação das 7 rodadas
+    // Buscar decks utilizados no Top 8 (a partir do torneio vinculado em top8_config)
+    const decksTop8Res = await pool.query(`
+      select pt.jogador_id, pt.deck
+      from participacao_torneio pt
+      join top8_config tc on tc.torneio_id = pt.torneio_id
+      where tc.ano = 2026
+    `)
+    const deckMap = new Map(decksTop8Res.rows.map(r => [r.jogador_id, r.deck]))
+
+    // Calcular tabela de classificação das 7 rodadas + placares das finais
     const tabelaMap = new Map()
+    const finaisStatsMap = new Map()
+
+    const initPlayerTabela = (id, nickname, foto_url) => ({
+      jogador_id: id,
+      nickname,
+      foto_url,
+      deck: deckMap.get(id) || null,
+      jogos: 0,
+      vitorias: 0,
+      derrotas: 0,
+      double_losses: 0,
+      pontos: 0,
+      sets_pro: 0,
+      sets_contra: 0,
+      saldo_sets: 0,
+      final_vitorias: 0,
+      final_derrotas: 0,
+      terceiro_vitorias: 0,
+      terceiro_derrotas: 0
+    })
 
     for (const p of partidasResult.rows) {
-      if (p.rodada === 'final' || p.rodada === 'terceiro_lugar') continue
+      if (p.rodada === 'final' || p.rodada === 'terceiro_lugar') {
+        if (p.concluida && p.jogador1_id && p.jogador2_id) {
+          for (const id of [p.jogador1_id, p.jogador2_id]) {
+            if (!finaisStatsMap.has(id)) {
+              finaisStatsMap.set(id, { final_v: 0, final_d: 0, terceiro_v: 0, terceiro_d: 0 })
+            }
+          }
+          const s1 = finaisStatsMap.get(p.jogador1_id)
+          const s2 = finaisStatsMap.get(p.jogador2_id)
+          if (p.rodada === 'final') {
+            if (p.vitorias_j1 > p.vitorias_j2) { s1.final_v++; s2.final_d++ }
+            else if (p.vitorias_j2 > p.vitorias_j1) { s2.final_v++; s1.final_d++ }
+          } else {
+            if (p.vitorias_j1 > p.vitorias_j2) { s1.terceiro_v++; s2.terceiro_d++ }
+            else if (p.vitorias_j2 > p.vitorias_j1) { s2.terceiro_v++; s1.terceiro_d++ }
+          }
+        }
+        continue
+      }
 
       // Iniciar jogador 1 se não existir
       if (p.jogador1_id && !tabelaMap.has(p.jogador1_id)) {
-        tabelaMap.set(p.jogador1_id, {
-          jogador_id: p.jogador1_id,
-          nickname: p.jogador1_nickname,
-          foto_url: p.jogador1_foto,
-          jogos: 0,
-          vitorias: 0,
-          derrotas: 0,
-          double_losses: 0,
-          pontos: 0,
-          sets_pro: 0,
-          sets_contra: 0,
-          saldo_sets: 0
-        })
+        tabelaMap.set(p.jogador1_id, initPlayerTabela(p.jogador1_id, p.jogador1_nickname, p.jogador1_foto))
       }
 
       // Iniciar jogador 2 se não existir
       if (p.jogador2_id && !tabelaMap.has(p.jogador2_id)) {
-        tabelaMap.set(p.jogador2_id, {
-          jogador_id: p.jogador2_id,
-          nickname: p.jogador2_nickname,
-          foto_url: p.jogador2_foto,
-          jogos: 0,
-          vitorias: 0,
-          derrotas: 0,
-          double_losses: 0,
-          pontos: 0,
-          sets_pro: 0,
-          sets_contra: 0,
-          saldo_sets: 0
-        })
+        tabelaMap.set(p.jogador2_id, initPlayerTabela(p.jogador2_id, p.jogador2_nickname, p.jogador2_foto))
       }
 
       if (p.concluida && p.jogador1_id && p.jogador2_id) {
@@ -241,6 +278,17 @@ router.get('/partidas', async (req, res) => {
 
         j1.saldo_sets = j1.sets_pro - j1.sets_contra
         j2.saldo_sets = j2.sets_pro - j2.sets_contra
+      }
+    }
+
+    // Mesclar stats das finais/terceiro lugar na tabela
+    for (const [id, st] of finaisStatsMap.entries()) {
+      if (tabelaMap.has(id)) {
+        const row = tabelaMap.get(id)
+        row.final_vitorias = st.final_v
+        row.final_derrotas = st.final_d
+        row.terceiro_vitorias = st.terceiro_v
+        row.terceiro_derrotas = st.terceiro_d
       }
     }
 
@@ -558,11 +606,23 @@ router.post('/publicar-torneio', adminMiddleware, async (req, res) => {
     `)
     const classificados = classificadosRes.rows
 
+    // Preservar decks já registrados no torneio vinculado (se houver)
+    const decksExistentesMap = new Map()
+    if (config.torneio_id) {
+      const decksExistRes = await pool.query(
+        `select jogador_id, deck from participacao_torneio where torneio_id = $1`,
+        [config.torneio_id]
+      )
+      for (const r of decksExistRes.rows) {
+        if (r.deck) decksExistentesMap.set(r.jogador_id, r.deck)
+      }
+    }
+
     const jogadorMap = new Map()
     for (const c of classificados) {
       jogadorMap.set(c.jogador_id, {
         jogador_id: c.jogador_id,
-        deck: c.deck,
+        deck: decksExistentesMap.get(c.jogador_id) || c.deck,
         vitorias: 0,
         derrotas: 0,
         empates: 0,

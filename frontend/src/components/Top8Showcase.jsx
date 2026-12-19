@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback, useRef } from "react"
 import { Link } from "react-router-dom"
 import { API_URL } from "../services/api"
 
-const TWITCH_CHANNEL = "Jameloncio"
+const YOUTUBE_CHANNEL_URL = "https://www.youtube.com/@yugiohfsa"
 
 function Top8Showcase() {
   const [config, setConfig] = useState(null)
@@ -12,14 +12,8 @@ function Top8Showcase() {
   const [rodadaFiltro, setRodadaFiltro] = useState("rodada_1")
   const [loading, setLoading] = useState(true)
   const [atualizando, setAtualizando] = useState(false)
-  const [ultimaAtualizacao, setUltimaAtualizacao] = useState(null)
-  const [mostrarStream, setMostrarStream] = useState(true)
-  const [mostrarChat, setMostrarChat] = useState(false)
+  const [, setUltimaAtualizacao] = useState(null)
   const rodadaInicialDefinida = useRef(false)
-
-  const twitchParent = typeof window !== "undefined" ? window.location.hostname : "localhost"
-  const twitchPlayerUrl = `https://player.twitch.tv/?channel=${TWITCH_CHANNEL}&parent=${twitchParent}&autoplay=true&muted=true`
-  const twitchChatUrl = `https://www.twitch.tv/embed/${TWITCH_CHANNEL}/chat?parent=${twitchParent}&darkpopout`
 
   const loadData = useCallback(async (silencioso = false) => {
     try {
@@ -92,6 +86,34 @@ function Top8Showcase() {
   const partidaTerceiro = partidas.find(p => p.rodada === "terceiro_lugar")
   const fase = config.fase_atual || "mural"
 
+  function getPodiumStats(jogadorId, deckFallback) {
+    const row = tabelaTop8.find(t => t.jogador_id === jogadorId)
+    const suicoV = row?.vitorias || 0
+    const suicoD = row?.derrotas || 0
+    const finalV = row?.final_vitorias || 0
+    const finalD = row?.final_derrotas || 0
+    const terceiroV = row?.terceiro_vitorias || 0
+    const terceiroD = row?.terceiro_derrotas || 0
+    const totalV = suicoV + finalV + terceiroV
+    const totalD = suicoD + finalD + terceiroD
+
+    return {
+      deck: deckFallback || row?.deck || null,
+      suicoV,
+      suicoD,
+      finalV,
+      finalD,
+      terceiroV,
+      terceiroD,
+      totalV,
+      totalD
+    }
+  }
+
+  const campeaoStats = config.campeao_id ? getPodiumStats(config.campeao_id, config.campeao_deck) : null
+  const viceStats = config.vice_id ? getPodiumStats(config.vice_id, config.vice_deck) : null
+  const terceiroStats = config.terceiro_id ? getPodiumStats(config.terceiro_id, config.terceiro_deck) : null
+
   return (
     <div className="mb-10 space-y-8">
 
@@ -125,6 +147,24 @@ function Top8Showcase() {
                 <Link to={`/jogador/${config.vice_id}`} className="font-bold text-lg text-white hover:text-sky-400 transition">
                   {config.vice_nickname}
                 </Link>
+                {viceStats?.deck && (
+                  <span className="text-xs font-bold text-sky-400 mt-1 flex items-center gap-1">
+                    <span>🃏</span>
+                    <span>{viceStats.deck}</span>
+                  </span>
+                )}
+                {viceStats && (
+                  <div className="mt-3 pt-2.5 border-t border-slate-700/70 w-full text-xs space-y-1">
+                    <div className="font-extrabold text-white">
+                      {viceStats.totalV}V - {viceStats.totalD}D <span className="text-slate-400 font-normal">(Total)</span>
+                    </div>
+                    <div className="text-[11px] text-slate-400">
+                      Suíço: <strong className="text-slate-200">{viceStats.suicoV}V-{viceStats.suicoD}D</strong>
+                      {" • "}
+                      Final: <strong className="text-slate-200">{viceStats.finalV}V-{viceStats.finalD}D</strong>
+                    </div>
+                  </div>
+                )}
               </div>
             )}
 
@@ -147,6 +187,24 @@ function Top8Showcase() {
               <Link to={`/jogador/${config.campeao_id}`} className="font-extrabold text-2xl text-white hover:text-amber-300 transition">
                 {config.campeao_nickname}
               </Link>
+              {campeaoStats?.deck && (
+                <span className="text-xs font-bold text-amber-300 mt-1 flex items-center gap-1">
+                  <span>🃏</span>
+                  <span>{campeaoStats.deck}</span>
+                </span>
+              )}
+              {campeaoStats && (
+                <div className="mt-3 pt-2.5 border-t border-amber-500/30 w-full text-xs space-y-1">
+                  <div className="font-extrabold text-white">
+                    {campeaoStats.totalV}V - {campeaoStats.totalD}D <span className="text-amber-200/70 font-normal">(Total)</span>
+                  </div>
+                  <div className="text-[11px] text-amber-100/80">
+                    Suíço: <strong className="text-white">{campeaoStats.suicoV}V-{campeaoStats.suicoD}D</strong>
+                    {" • "}
+                    Final: <strong className="text-white">{campeaoStats.finalV}V-{campeaoStats.finalD}D</strong>
+                  </div>
+                </div>
+              )}
             </div>
 
             {/* 🥉 3º LUGAR */}
@@ -164,6 +222,24 @@ function Top8Showcase() {
                 <Link to={`/jogador/${config.terceiro_id}`} className="font-bold text-lg text-white hover:text-sky-400 transition">
                   {config.terceiro_nickname}
                 </Link>
+                {terceiroStats?.deck && (
+                  <span className="text-xs font-bold text-sky-400 mt-1 flex items-center gap-1">
+                    <span>🃏</span>
+                    <span>{terceiroStats.deck}</span>
+                  </span>
+                )}
+                {terceiroStats && (
+                  <div className="mt-3 pt-2.5 border-t border-slate-700/70 w-full text-xs space-y-1">
+                    <div className="font-extrabold text-white">
+                      {terceiroStats.totalV}V - {terceiroStats.totalD}D <span className="text-slate-400 font-normal">(Total)</span>
+                    </div>
+                    <div className="text-[11px] text-slate-400">
+                      Suíço: <strong className="text-slate-200">{terceiroStats.suicoV}V-{terceiroStats.suicoD}D</strong>
+                      {" • "}
+                      3º Lugar: <strong className="text-slate-200">{terceiroStats.terceiroV}V-{terceiroStats.terceiroD}D</strong>
+                    </div>
+                  </div>
+                )}
               </div>
             )}
           </div>
@@ -171,7 +247,7 @@ function Top8Showcase() {
       )}
 
       {/* =========================================================
-          ⭐ MURAL DOS 8 CLASSIFICADOS (CARDS ESPORTS / CARDS ANIME)
+          ⭐ QUEM PARTICIPOU DO TOP 8 (CARDS ESPORTS / CARDS ANIME)
       ========================================================= */}
       <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 md:p-8 relative">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-2 mb-6">
@@ -179,11 +255,11 @@ function Top8Showcase() {
             <div className="flex items-center gap-2">
               <span className="text-2xl">👑</span>
               <h2 className="text-2xl font-extrabold text-white tracking-tight">
-                Mural dos 8 Classificados • Playoffs 2026
+                Quem Participou do Top 8 • Playoffs 2026
               </h2>
             </div>
             <p className="text-sm text-slate-400 mt-1">
-              Os 8 duelistas de elite que garantiram vaga direta na decisão da Liga FCS
+              Os 8 duelistas classificados e os decks escolhidos para a decisão da Liga FCS
             </p>
           </div>
 
@@ -227,19 +303,26 @@ function Top8Showcase() {
                 {c.nickname}
               </h3>
 
-              {/* DECK PRINCIPAL */}
-              <div className="mt-1.5 text-center max-w-full px-1">
-                <span className="block text-[10px] uppercase tracking-wider text-slate-400 font-semibold">
-                  Deck mais utilizado
-                </span>
-                <span
-                  title={c.deck_principal || "Deck não registrado"}
-                  className="text-xs text-sky-400 font-bold truncate max-w-full inline-flex items-center justify-center gap-1 mt-0.5"
-                >
-                  <span>🃏</span>
-                  <span className="truncate">{c.deck_principal || "Não registrado"}</span>
-                </span>
-              </div>
+              {/* DECK NO TOP 8 */}
+              {(() => {
+                const deckUsado = c.deck_top8 || c.deck_principal || "Não registrado"
+                const naoCompareceu = deckUsado.toLowerCase().includes("não compareceu")
+                return (
+                  <div className="mt-1.5 text-center max-w-full px-1">
+                    <span className="block text-[10px] uppercase tracking-wider text-slate-400 font-semibold">
+                      Deck utilizado
+                    </span>
+                    <span
+                      title={deckUsado}
+                      className={`text-xs font-bold truncate max-w-full inline-flex items-center justify-center gap-1 mt-0.5 ${naoCompareceu ? "text-slate-400 italic" : "text-sky-400"
+                        }`}
+                    >
+                      <span>{naoCompareceu ? "⚠️" : "🃏"}</span>
+                      <span className="truncate">{deckUsado}</span>
+                    </span>
+                  </div>
+                )
+              })()}
 
               {/* STATS DA FASE REGULAR */}
               <div className="mt-3 pt-3 border-t border-slate-700/60 w-full flex justify-around text-center text-xs">
@@ -373,35 +456,34 @@ function Top8Showcase() {
       {(fase === "rodadas" || fase === "finais" || tabelaTop8.length > 0) && (
         <div className="bg-slate-900 border border-slate-800 rounded-2xl p-3.5 sm:p-6 md:p-8 space-y-6">
 
-          {/* CABEÇALHO DA CENTRAL AO VIVO */}
+          {/* CABEÇALHO DO REPORT, JOGOS E DECKLISTS */}
           <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-3 border-b border-slate-800/80 pb-4">
             <div>
               <div className="flex flex-wrap items-center gap-2">
                 <h3 className="text-lg sm:text-xl font-bold text-white flex items-center gap-2">
-                  <span>⚔️ Reports & Transmissão ao Vivo • Top 8</span>
+                  <span>⚔️ Report, Jogos e Decklists • Top 8</span>
                 </h3>
-                <a
-                  href={`https://www.twitch.tv/${TWITCH_CHANNEL}`}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-purple-500/20 text-purple-300 border border-purple-500/40 hover:bg-purple-500/30 transition"
-                >
-                  <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse" />
-                  <span>Twitch • {TWITCH_CHANNEL}</span>
-                </a>
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40">
+                  👑 Top 8 Oficial
+                </span>
               </div>
               <p className="text-xs text-slate-400 mt-1">
                 1º e 2º avançam para a Grande Final • 3º e 4º disputam o 3º lugar
-                {ultimaAtualizacao && (
-                  <span className="text-slate-500 ml-2">
-                    • Atualizado às {ultimaAtualizacao.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit", second: "2-digit" })}
-                  </span>
-                )}
               </p>
             </div>
 
-            {/* CONTROLES DA TRANSMISSÃO E TEMPO REAL */}
+            {/* ATALHOS DO REPORT */}
             <div className="flex flex-wrap items-center gap-2">
+              {config.torneio_id && (
+                <Link
+                  to={`/torneios/${config.torneio_id}`}
+                  className="text-xs font-semibold px-3 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/40 transition flex items-center gap-1.5"
+                >
+                  <span>🏆</span>
+                  <span>Ver Report em Torneios</span>
+                </Link>
+              )}
+
               <button
                 onClick={() => loadData(true)}
                 disabled={atualizando}
@@ -411,82 +493,57 @@ function Top8Showcase() {
                 <span className={atualizando ? "animate-spin" : ""}>🔄</span>
                 <span>{atualizando ? "Atualizando..." : "Atualizar"}</span>
               </button>
-
-              {mostrarStream && (
-                <button
-                  onClick={() => setMostrarChat(prev => !prev)}
-                  className={`text-xs font-semibold px-3 py-1.5 rounded-lg border transition flex items-center gap-1.5 ${mostrarChat
-                    ? "bg-purple-600/30 text-purple-200 border-purple-500/60"
-                    : "bg-slate-800 hover:bg-slate-700 text-slate-300 border-slate-700"
-                    }`}
-                >
-                  <span>💬</span>
-                  <span>{mostrarChat ? "Ocultar Chat" : "Abrir Chat"}</span>
-                </button>
-              )}
-
-              <button
-                onClick={() => setMostrarStream(prev => !prev)}
-                className="text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition flex items-center gap-1.5"
-              >
-                <span>📺</span>
-                <span>{mostrarStream ? "Ocultar Live" : "Assistir Live"}</span>
-              </button>
             </div>
           </div>
 
-          {/* LAYOUT EMPILHADO: STREAM TWITCH GRANDE EM CIMA + TABELA DE CLASSIFICAÇÃO EMBAIXO */}
+          {/* LAYOUT EMPILHADO: AVISO YOUTUBE DECKLISTS EM CIMA + TABELA DE CLASSIFICAÇÃO EMBAIXO */}
           <div className="space-y-6">
 
-            {/* PLAYER DA TWITCH EM DESTAQUE + CHAT OPCIONAL AO LADO NO DESKTOP */}
-            {mostrarStream && (
-              <div className={`grid grid-cols-1 gap-4 items-stretch ${mostrarChat ? "lg:grid-cols-12" : ""}`}>
-                <div className={mostrarChat ? "lg:col-span-8" : "w-full"}>
-                  <div className="bg-slate-950 border border-purple-500/40 rounded-xl overflow-hidden shadow-2xl h-full flex flex-col">
-                    <div className="aspect-video w-full bg-black relative">
-                      <iframe
-                        src={twitchPlayerUrl}
-                        title={`Transmissão ao vivo Twitch - ${TWITCH_CHANNEL}`}
-                        className="w-full h-full border-0"
-                        allowFullScreen
-                        allow="autoplay; fullscreen"
-                      />
-                    </div>
-
-                    <div className="px-4 py-2.5 bg-slate-950/90 border-t border-slate-800 flex items-center justify-between gap-2 text-xs">
-                      <div className="flex items-center gap-2 min-w-0">
-                        <span className="w-2 h-2 rounded-full bg-purple-400 shrink-0" />
-                        <span className="font-bold text-slate-200 truncate">
-                          twitch.tv/{TWITCH_CHANNEL}
-                        </span>
-                      </div>
-                      <a
-                        href={`https://www.twitch.tv/${TWITCH_CHANNEL}`}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="text-purple-400 hover:text-purple-300 font-semibold whitespace-nowrap transition"
-                      >
-                        Abrir na Twitch ↗
-                      </a>
-                    </div>
-                  </div>
+            {/* AVISO DE PROFILES / DECKLISTS NO YOUTUBE DE FEIRA */}
+            <div className="bg-gradient-to-r from-red-950/40 via-slate-900 to-slate-900 border border-red-500/40 rounded-xl p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-lg">
+              <div className="flex items-start sm:items-center gap-3.5">
+                <div className="w-11 h-11 rounded-xl bg-red-600/20 border border-red-500/40 flex items-center justify-center text-2xl shrink-0">
+                  ▶️
                 </div>
-
-                {/* CHAT EMBUTIDO DA TWITCH (EXPANSÍVEL AO LADO NO DESKTOP) */}
-                {mostrarChat && (
-                  <div className="lg:col-span-4 bg-slate-950 border border-slate-800 rounded-xl overflow-hidden shadow-xl min-h-[320px] lg:min-h-0">
-                    <iframe
-                      src={twitchChatUrl}
-                      title={`Chat Twitch - ${TWITCH_CHANNEL}`}
-                      className="w-full h-full border-0"
-                    />
+                <div>
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <h4 className="font-bold text-white text-sm sm:text-base">
+                      Decklists & Deck Profiles em Breve!
+                    </h4>
+                    <span className="text-[10px] uppercase font-extrabold tracking-wider px-2 py-0.5 rounded-full bg-red-500/20 text-red-300 border border-red-500/30">
+                      YouTube Oficial
+                    </span>
                   </div>
-                )}
+                  <p className="text-xs sm:text-sm text-slate-300 mt-0.5">
+                    Os profiles com as listas e entrevistas dos duelistas do Top 8 serão publicados e vinculados em breve no canal do YouTube de Feira de Santana.
+                  </p>
+                </div>
               </div>
-            )}
 
-            {/* TABELA DE JOGOS EM TEMPO REAL (EMBAIXO DO PLAYER) */}
+              <a
+                href={YOUTUBE_CHANNEL_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="w-full sm:w-auto text-center text-xs font-extrabold px-4 py-2.5 rounded-lg bg-red-600 hover:bg-red-500 text-white transition shadow-lg whitespace-nowrap shrink-0 flex items-center justify-center gap-1.5"
+              >
+                <span>📺</span>
+                <span>Yu-Gi-Oh! Feira de Santana ↗</span>
+              </a>
+            </div>
+
+            {/* TABELA DA FASE SUÍÇA */}
             <div className="min-w-0">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                <div>
+                  <h4 className="text-sm sm:text-base font-bold text-white flex items-center gap-2">
+                    <span>📊 Classificação da Fase Suíça (7 Rodadas)</span>
+                  </h4>
+                  <p className="text-xs text-slate-400">
+                    Resultado exclusivo das 7 rodadas classificatórias (todos contra todos) que definiram os confrontos da Grande Final (1º × 2º) e da Disputa de 3º Lugar (3º × 4º).
+                  </p>
+                </div>
+              </div>
+
               {/* DICA DE SCROLL PARA MOBILE */}
               <div className="sm:hidden flex items-center justify-between text-[11px] text-sky-400/80 bg-sky-950/30 border border-sky-500/20 px-2.5 py-1.5 rounded-lg mb-3">
                 <span>👉 Deslize horizontalmente para ver a tabela completa</span>
@@ -499,18 +556,19 @@ function Top8Showcase() {
                 </div>
               ) : (
                 <div className="overflow-x-auto mb-3 border border-slate-800/80 rounded-xl">
-                  <table className="w-full text-left text-xs sm:text-sm min-w-[540px]">
+                  <table className="w-full text-left text-xs sm:text-sm min-w-[680px]">
                     <thead className="text-[11px] uppercase text-slate-400 bg-slate-950/60 border-b border-slate-800">
                       <tr>
-                        <th className="w-10 text-center py-3">Pos</th>
+                        <th className="w-14 text-center py-3">Suíço</th>
                         <th className="min-w-[130px]">Duelista</th>
+                        <th className="min-w-[140px]">Deck</th>
                         <th className="w-12 text-center whitespace-nowrap">Jogos</th>
                         <th className="w-9 text-center">V</th>
                         <th className="w-9 text-center">D</th>
                         <th className="w-10 text-center" title="Dupla Derrota por Tempo Esgotado">DL</th>
                         <th className="w-12 text-center whitespace-nowrap">Saldo</th>
                         <th className="w-14 text-center whitespace-nowrap">Pontos</th>
-                        <th className="w-32 text-center whitespace-nowrap">Destino</th>
+                        <th className="w-40 text-center whitespace-nowrap">Classificou / Desfecho</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-800/80">
@@ -528,6 +586,13 @@ function Top8Showcase() {
                                 {j.nickname}
                               </Link>
                             </div>
+                          </td>
+                          <td className="min-w-[140px] text-xs font-semibold">
+                            {j.deck && j.deck.toLowerCase().includes("não compareceu") ? (
+                              <span className="text-slate-500 italic">{j.deck}</span>
+                            ) : (
+                              <span className="text-sky-400">{j.deck || "-"}</span>
+                            )}
                           </td>
                           <td className="w-12 text-center text-slate-300 whitespace-nowrap font-mono text-xs">{j.jogos}/7</td>
                           <td className="w-9 text-center font-bold text-green-400">{j.vitorias}</td>
@@ -547,17 +612,41 @@ function Top8Showcase() {
                           <td className="w-12 text-center text-slate-300 whitespace-nowrap font-mono text-xs">{j.saldo_sets > 0 ? `+${j.saldo_sets}` : j.saldo_sets}</td>
                           <td className="w-14 text-center font-extrabold text-white text-sm sm:text-base">{j.pontos}</td>
 
-                          <td className="w-32 text-center whitespace-nowrap">
+                          <td className="w-40 text-center whitespace-nowrap py-2">
                             {j.posicao <= 2 ? (
-                              <span className="inline-block text-[11px] font-bold bg-yellow-500/20 text-yellow-300 px-2 py-0.5 rounded border border-yellow-500/30">
-                                🏆 Grande Final
-                              </span>
+                              <div className="flex flex-col items-center gap-0.5">
+                                <span className="inline-block text-[10px] font-bold bg-yellow-500/15 text-yellow-300 px-2 py-0.5 rounded border border-yellow-500/30">
+                                  🏆 Foi à Final
+                                </span>
+                                {j.final_vitorias > j.final_derrotas && (
+                                  <span className="text-[10px] font-extrabold text-amber-300">
+                                    🥇 Campeão (1º Geral)
+                                  </span>
+                                )}
+                                {j.final_derrotas > j.final_vitorias && (
+                                  <span className="text-[10px] font-bold text-slate-300">
+                                    🥈 Vice (2º Geral)
+                                  </span>
+                                )}
+                              </div>
                             ) : j.posicao <= 4 ? (
-                              <span className="inline-block text-[11px] font-bold bg-sky-500/20 text-sky-300 px-2 py-0.5 rounded border border-sky-500/30">
-                                🥉 Disputa 3º
-                              </span>
+                              <div className="flex flex-col items-center gap-0.5">
+                                <span className="inline-block text-[10px] font-bold bg-sky-500/15 text-sky-300 px-2 py-0.5 rounded border border-sky-500/30">
+                                  ⚔️ Disputou 3º
+                                </span>
+                                {j.terceiro_vitorias > j.terceiro_derrotas && (
+                                  <span className="text-[10px] font-extrabold text-orange-300">
+                                    🥉 3º Lugar Geral
+                                  </span>
+                                )}
+                                {j.terceiro_derrotas > j.terceiro_vitorias && (
+                                  <span className="text-[10px] font-bold text-slate-400">
+                                    4º Lugar Geral
+                                  </span>
+                                )}
+                              </div>
                             ) : (
-                              <span className="text-[11px] text-slate-500">Eliminado</span>
+                              <span className="text-[11px] text-slate-500">Eliminado no Suíço</span>
                             )}
                           </td>
                         </tr>

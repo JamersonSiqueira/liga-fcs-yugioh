@@ -19,6 +19,7 @@ router.get('/banlist/:id', async (req, res) => {
           mode() within group (order by trim(deck)) as deck_nome
         from participacao_torneio
         where deck is not null and trim(deck) <> ''
+          and lower(trim(deck)) not in ('não compareceu', 'nao compareceu')
         group by lower(trim(deck))
       ),
       base as (
@@ -95,6 +96,7 @@ router.get('/banlist/:id', async (req, res) => {
           mode() within group (order by trim(deck)) as deck_nome
         from participacao_torneio
         where deck is not null and trim(deck) <> ''
+          and lower(trim(deck)) not in ('não compareceu', 'nao compareceu')
         group by lower(trim(deck))
       ),
       ranking as (
